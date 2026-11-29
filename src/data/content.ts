@@ -195,7 +195,7 @@ export const experience: Experience[] = [
     period: "Jan 2026 to Aug 2026",
     location: "Freelance · US-based client",
     summary:
-      "Designed and deployed AI-assisted operational systems for insurance and public adjusting workflows using n8n, CRM integrations, and large language models.",
+      "Designed and deployed AI-assisted operational systems for insurance and public adjusting workflows using n8n, CRM integrations, and large language models. Also worked as admin support for the team.",
     highlights: [
       "Carrier email intake and classification",
       "Lead processing and CRM synchronization",
