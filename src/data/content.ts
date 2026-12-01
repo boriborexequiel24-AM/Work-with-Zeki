@@ -190,7 +190,7 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: "AI Automation Director / Executive Assistant",
+    role: "AI Automation Specialist",
     org: "Insurance & Public Adjusting Operations",
     period: "Jan 2026 to Dec 2026",
     location: "Freelance · US-based client",
