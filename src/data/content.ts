@@ -500,21 +500,6 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "Lead Warden: AI Lead Follow-Up",
-    images: ["/images/projects/lead-warden-n8n.png"],
-    platform: "n8n",
-    category: "AI Workflow",
-    summary:
-      "Six workflows answer every new lead: AI reads the message, picks one next step and replies by email, the owner approves prices in Slack, and quiet leads get a follow-up on day 1, 3 and 7.",
-    result: "Replies in seconds, day or night, no forgotten follow-ups, and no price sent without approval.",
-    tools: ["n8n", "OpenAI", "Gmail", "Slack"],
-    liveUrl: "https://leadwarden.vercel.app",
-    caseStudy: "ai-lead-follow-up",
-    featured: {
-      problem: "A lead that arrives after hours or goes quiet is easy to lose, and nobody has time to chase them all.",
-    },
-  },
-  {
     title: "Supplement Tracker",
     images: ["/images/projects/supplement-tracker-n8n.png"],
     platform: "n8n",
@@ -530,6 +515,20 @@ export const projects: Project[] = [
       problem:
         "Supplements sit with the carrier for weeks. Someone has to draft each one from the estimate and photos, remember to chase it, and push back when it comes back short.",
     },
+  },
+  // First of the regular cards, so the row under the featured ones is full. Keeps its live
+  // demo and case study buttons.
+  {
+    title: "Lead Warden: AI Lead Follow-Up",
+    images: ["/images/projects/lead-warden-n8n.png"],
+    platform: "n8n",
+    category: "AI Workflow",
+    summary:
+      "Six workflows answer every new lead: AI reads the message, picks one next step and replies by email, the owner approves prices in Slack, and quiet leads get a follow-up on day 1, 3 and 7.",
+    result: "Replies in seconds, day or night, no forgotten follow-ups, and no price sent without approval.",
+    tools: ["n8n", "OpenAI", "Gmail", "Slack"],
+    liveUrl: "https://leadwarden.vercel.app",
+    caseStudy: "ai-lead-follow-up",
   },
   {
     title: "Suit Limitation + Appraisal Compliance Tracker",
