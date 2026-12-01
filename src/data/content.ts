@@ -192,7 +192,7 @@ export const experience: Experience[] = [
   {
     role: "AI Automation Specialist / Executive Assistant",
     org: "Insurance & Public Adjusting Operations",
-    period: "Jan 2026 to Dec 2026",
+    period: "Jan 2026 to Oct 2026",
     location: "Freelance · US-based client",
     summary:
       "Designed and deployed AI-assisted operational systems for insurance and public adjusting workflows using n8n, CRM integrations, and large language models. Also worked as admin support for the team.",
