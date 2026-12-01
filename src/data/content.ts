@@ -515,14 +515,14 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "Auto-Supplement Engine",
-    images: ["/images/projects/auto-supplement-engine.png"],
+    title: "Supplement Tracker",
+    images: ["/images/projects/supplement-tracker-n8n.png"],
     platform: "n8n",
     category: "AI Workflow",
     summary:
-      "Retrieves claim files from Drive, classifies documents across multi-branch pipelines (photos, estimates, measurements), sends them to Claude, and auto-generates HTML supplement reports back to Drive and Gmail.",
-    result: "Time saved on every claim, no manual file sorting, and the same report format each time.",
-    tools: ["n8n", "Anthropic Claude", "Google Drive", "Gmail"],
+      "Five workflows chase insurance supplements to a decision: AI drafts each one from the estimate, measurements and photos, a coordinator approves it, follow-ups go out on day 10 and 20, and stalled or short-paid ones raise an escalation task.",
+    result: "No supplement goes quiet unnoticed, no price invented by AI, and nothing sent without approval.",
+    tools: ["n8n", "OpenAI", "Google Sheets", "Google Drive", "Gmail"],
   },
   {
     title: "Suit Limitation + Appraisal Compliance Tracker",
