@@ -523,6 +523,13 @@ export const projects: Project[] = [
       "Five workflows chase insurance supplements to a decision: AI drafts each one from the estimate, measurements and photos, a coordinator approves it, follow-ups go out on day 10 and 20, and stalled or short-paid ones raise an escalation task.",
     result: "No supplement goes quiet unnoticed, no price invented by AI, and nothing sent without approval.",
     tools: ["n8n", "OpenAI", "Google Sheets", "Google Drive", "Gmail"],
+    // From Zeki (2026-12-02): 15 min to draft and send a supplement by hand, 5 min per
+    // follow-up and per reply logged. Also counted by the workflows' Time Saved nodes in n8n.
+    estimate: { saved: "15 min/supplement", basis: "drafting and sending each one by hand, plus 5 min per follow-up and per reply logged" },
+    featured: {
+      problem:
+        "Supplements sit with the carrier for weeks. Someone has to draft each one from the estimate and photos, remember to chase it, and push back when it comes back short.",
+    },
   },
   {
     title: "Suit Limitation + Appraisal Compliance Tracker",
