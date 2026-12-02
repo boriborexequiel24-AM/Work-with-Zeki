@@ -544,6 +544,17 @@ export const projects: Project[] = [
     // workflow's Time Saved nodes in n8n.
     estimate: { saved: "10 min/claim checked", basis: "looking up the carrier rule and counting the deadline by hand, plus 10 min per attorney packet task" },
   },
+  // Built 2026-12-02 for a made-up dental clinic. Calls come from a local page, so no live demo.
+  {
+    title: "AI Voice Receptionist",
+    images: ["/images/projects/voice-receptionist-n8n.png"],
+    platform: "n8n",
+    category: "Voice / Calling",
+    summary:
+      "Ava answers calls for a dental clinic through Vapi: she books appointments in Google Calendar, answers questions only from the clinic's fact sheet, takes messages and flags emergencies to Slack. Three n8n workflows do the work behind each tool and log every call with a summary.",
+    result: "Every call answered, nothing booked without a full read-back, and no made-up answers or prices.",
+    tools: ["n8n", "Vapi", "OpenAI", "Google Calendar", "Google Sheets", "Slack"],
+  },
   {
     title: "AI UGC Content Automation System",
     images: ["/images/projects/ai-ugc-content-automation.png"],
