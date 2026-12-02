@@ -531,14 +531,18 @@ export const projects: Project[] = [
     caseStudy: "ai-lead-follow-up",
   },
   {
-    title: "Suit Limitation + Appraisal Compliance Tracker",
-    images: ["/images/projects/suit-limitation-compliance-tracker.png"],
+    title: "Suit Limitation Tracker",
+    images: ["/images/projects/suit-limitation-tracker-n8n.png"],
     platform: "n8n",
-    category: "CRM Automation",
+    category: "Deadline Tracking",
     summary:
-      "Monitors active JobNimbus claims, calculates elapsed time with custom JS logic, and routes into 30/60/120-day escalations with CRM notes, email alerts, and a Google Sheets audit trail.",
-    result: "Early warning on deadlines, no manual claim checks, and a full audit trail.",
-    tools: ["n8n", "JobNimbus", "Gmail", "Google Sheets"],
+      "Checks every open claim each morning: the suit deadline comes from a carrier rules table (no AI), alerts count down to the last business day before it at 90, 60 and 30 days, the 90-day alert raises an attorney referral packet task, and a daily summary goes out even when nothing is due.",
+    result: "No suit deadline slips by: every claim checked daily, missing data flagged, and a silent morning means the tracker stopped.",
+    tools: ["n8n", "Google Sheets", "Gmail"],
+    // From Zeki (2026-12-02): 10 min to look up the rule, count the date and check the calendar
+    // for each open claim, and 10 min to write up and send each packet task. Also counted by the
+    // workflow's Time Saved nodes in n8n.
+    estimate: { saved: "10 min/claim checked", basis: "looking up the carrier rule and counting the deadline by hand, plus 10 min per attorney packet task" },
   },
   {
     title: "AI UGC Content Automation System",
