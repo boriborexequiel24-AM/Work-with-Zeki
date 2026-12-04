@@ -32,7 +32,7 @@ All of its existing content (bio, experience, 14 projects, certs, pricing, conta
 
 ## Structure
 - `src/app/`: home page (`page.tsx`), case study pages (`work/<slug>/`, one small file each around `CaseStudyPage.tsx`), layout and metadata, and `globals.css` with the design tokens
-- `src/components/`: one component per section (Hero, AiApps, Tools, Work, Experience, Hiring, Contact), plus shared pieces in `ui.tsx`
+- `src/components/`: one component per section (Hero, AiApps, Tools, Work, Experience, Hiring, Contact), plus shared pieces in `ui.tsx` and `Carousel.tsx` (the tabbed, swipeable carousel used by AI apps and by the featured workflows: projects with `featured` in content.ts)
 - `src/data/content.ts`: **all site copy lives here.** Edit content in this file, not in the components. The case studies' text is in `src/data/caseStudies.ts`
 - Search: titles and descriptions are in `seo` (content.ts), structured data in `src/lib/structuredData.ts`. Structured data only repeats what a visitor can see. Only add a page with something new to say: near-copies for other keywords count as spam to Google
 
