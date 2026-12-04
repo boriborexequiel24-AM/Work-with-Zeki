@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useState, type CSSProperties, type MouseEvent } from "react";
 import { projects, sections, type Platform, type Project } from "@/data/content";
 import { imageReady, now, withTransition } from "@/lib/transition";
-import { ButtonLink, Container, DemoLink, PauseButton, SectionHeader, Tag } from "./ui";
+import { FeaturedStrip } from "./FeaturedStrip";
+import { ButtonLink, Container, DemoLink, SectionHeader, Tag } from "./ui";
 import { useViewer } from "./WorkflowViewer";
 
 const filters: ("All" | Platform)[] = [
@@ -30,7 +31,6 @@ type OpenShot = ReturnType<typeof useViewer>["openShot"];
 export function Work() {
   const [active, setActive] = useState<(typeof filters)[number]>("All");
   const [expanded, setExpanded] = useState(false);
-  const [paused, setPaused] = useState(false);
   const { openShot, viewer } = useViewer();
   const visible = active === "All" ? rest : rest.filter((p) => p.platform === active);
 
@@ -63,26 +63,21 @@ export function Work() {
           title={sections.work.title}
           intro={`${projects.length} ${sections.work.intro}`}
         />
-        <div className="mb-5 flex items-center justify-between gap-6">
-          <h3 className="font-mono text-xs tracking-wider text-subtle uppercase">{sections.work.featuredLabel}</h3>
-          <PauseButton paused={paused} onToggle={() => setPaused((p) => !p)} what="featured workflows" />
-        </div>
       </Container>
 
-      {/* Like the tools carousel: two copies drifting left. It stops under the pointer or
-          keyboard focus, so a card can be read and its links clicked. */}
-      <div
-        data-reveal=""
-        data-paused={paused}
-        role="region"
-        aria-label={sections.work.featuredLabel}
-        className="marquee flex overflow-hidden py-2"
-        // No edge fade here, unlike the tools rows.
-        style={{ "--marquee-time": "75s", maskImage: "none" } as CSSProperties}
-      >
-        <Strip openShot={openShot} />
-        <Strip openShot={openShot} copy />
-      </div>
+      <FeaturedStrip
+        items={featured}
+        label={sections.work.featuredLabel}
+        keyOf={(p) => p.title}
+        renderItem={(p) => (
+          <li className="lift flex w-[19rem] shrink-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong sm:w-[22rem]">
+            <div className="flex aspect-[16/9] overflow-hidden border-b border-line bg-bg">
+              <Shot p={p} src={p.images[0]} openShot={openShot} />
+            </div>
+            <Details p={p} />
+          </li>
+        )}
+      />
 
       <Container>
         <div data-more="" className="scroll-mt-24">
@@ -152,31 +147,6 @@ export function Work() {
         {viewer}
       </Container>
     </section>
-  );
-}
-
-/** One full run of the featured cards. The copy is only there to close the loop. */
-function Strip({ openShot, copy }: { openShot: OpenShot; copy?: boolean }) {
-  return (
-    <ul
-      inert={copy}
-      aria-hidden={copy}
-      className={`marquee-track flex min-w-full shrink-0 items-stretch gap-4 pr-4 motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:px-5 ${
-        copy ? "motion-reduce:hidden" : ""
-      }`}
-    >
-      {featured.map((p) => (
-        <li
-          key={p.title}
-          className="lift flex w-[19rem] shrink-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong sm:w-[22rem]"
-        >
-          <div className="flex aspect-[16/9] overflow-hidden border-b border-line bg-bg">
-            <Shot p={p} src={p.images[0]} openShot={openShot} />
-          </div>
-          <Details p={p} />
-        </li>
-      ))}
-    </ul>
   );
 }
 
