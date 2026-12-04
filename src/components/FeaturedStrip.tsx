@@ -16,8 +16,9 @@ const wrap = (x: number, w: number) => (w ? ((x % w) + w) % w : x);
  * stepped one card at a time with the arrows.
  *
  * Two copies sit side by side and the row is shifted by `offset`, which wraps at one
- * copy's width, so the loop has no seam. The copy is inert: only the first one can be
- * tabbed to or read out.
+ * copy's width, so the loop has no seam. Both copies take clicks, since either can be the
+ * one on screen. Only the first can be tabbed to or read out: the copy is aria-hidden and
+ * its links and buttons are taken out of the tab order. (Not `inert`: that blocks clicks.)
  *
  * It stops while the pointer is over it, while a card has keyboard focus, during a drag,
  * when paused, and for reduced motion. It only runs while on screen.
@@ -38,6 +39,7 @@ export function FeaturedStrip<T>({
   const viewRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLUListElement>(null);
+  const copyRef = useRef<HTMLUListElement>(null);
   const labelRef = useRef<HTMLHeadingElement>(null);
   const state = useRef({
     offset: 0,
@@ -57,6 +59,10 @@ export function FeaturedStrip<T>({
   useEffect(() => {
     state.current.paused = paused;
   }, [paused]);
+
+  useEffect(() => {
+    copyRef.current?.querySelectorAll<HTMLElement>("a, button").forEach((el) => (el.tabIndex = -1));
+  }, [items]);
 
   // Where the page content starts, so a stepped card lines up with the heading.
   const contentLeft = () => {
@@ -195,8 +201,10 @@ export function FeaturedStrip<T>({
   }
 
   // A card tabbed to off screen is brought into view, and the strip holds still for it.
+  // Only for keyboard focus: a click focuses too, and shouldn't leave the strip stopped.
   function onFocus(e: FocusEvent<HTMLDivElement>) {
     const st = state.current;
+    if (!(e.target as HTMLElement).matches(":focus-visible")) return;
     st.focus = true;
     const card = (e.target as HTMLElement).closest("li");
     const view = viewRef.current;
@@ -216,8 +224,7 @@ export function FeaturedStrip<T>({
 
   const strip = (copy?: boolean) => (
     <ul
-      ref={copy ? undefined : stripRef}
-      inert={copy}
+      ref={copy ? copyRef : stripRef}
       aria-hidden={copy}
       className="flex min-w-full shrink-0 items-stretch gap-4 pr-4"
     >
