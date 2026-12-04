@@ -113,7 +113,7 @@ html:has(dialog[open]) {
   animation: blink 2.4s ease-in-out infinite;
 }
 
-/* Tools carousel: each row is two equal copies that both slide by one copy's width */
+/* Tools and featured workflows: each row is two equal copies that both slide by one copy's width */
 @keyframes marquee {
   to { transform: translateX(-100%); }
 }
@@ -124,12 +124,13 @@ html:has(dialog[open]) {
   mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
 }
 .marquee-track {
-  animation: marquee 70s linear infinite;
+  animation: marquee var(--marquee-time, 70s) linear infinite;
 }
 .marquee-track[data-reverse="true"] {
   animation-direction: reverse;
 }
-.marquee[data-paused="true"] .marquee-track {
+.marquee[data-paused="true"] .marquee-track,
+.marquee:focus-within .marquee-track {
   animation-play-state: paused;
 }
 /* Only with a real pointer: a tap would leave a touch screen stuck on hover. */

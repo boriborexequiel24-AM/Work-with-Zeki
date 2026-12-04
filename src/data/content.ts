@@ -68,8 +68,6 @@ export const sections = {
     title: "Automations I've designed and built.",
     // The number of projects goes in front.
     intro: "workflows. Here's what each one does, what it gives the business, and the stack behind it. Click one to see it full size.",
-    problemLabel: "Problem:",
-    solutionLabel: "Solution:",
     resultLabel: "Result:",
     demoLink: "Try the live demo",
     // The number goes in between.
@@ -461,11 +459,8 @@ export type Project = {
   liveUrl?: string;
   /** Its page in caseStudies.ts. */
   caseStudy?: string;
-  /**
-   * One slide of the carousel at the top of Work, in list order, with a short name for its
-   * tab and, where there is one, the problem it solves. The rest go in the grid below it.
-   */
-  featured?: { tab: string; problem?: string };
+  /** In the moving strip at the top of Work, in list order. The rest go in the grid below it. */
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
@@ -482,11 +477,7 @@ export const projects: Project[] = [
     // Low end: 20 × 5 min × 5 days ≈ 8.3 hrs/week. High end: 40 × 10 min × 5 days ≈ 33 hrs/week.
     estimate: { saved: "8+ hrs/week", basis: "20 to 40 carrier emails/day × 5 to 10 min each" },
     caseStudy: "insurance-email-automation",
-    featured: {
-      tab: "Carrier Email",
-      problem:
-        "The inbox got 20 to 40 carrier emails a day. Each one took 5 to 10 minutes to read, enter in the CRM and pass to a rep.",
-    },
+    featured: true,
   },
   // The n8n side of two projects in `codeProjects`. Each cover is that project's own
   // n8n screenshots, stacked on one canvas at the same zoom.
@@ -501,10 +492,7 @@ export const projects: Project[] = [
     tools: ["n8n", "OpenAI", "Slack", "Xero"],
     liveUrl: "https://ai-invoice-processing-six.vercel.app",
     caseStudy: "ai-invoice-processing",
-    featured: {
-      tab: "Invoice Processing",
-      problem: "Someone has to open every invoice, retype it and check the numbers before it can be paid.",
-    },
+    featured: true,
   },
   {
     title: "Supplement Tracker",
@@ -518,11 +506,7 @@ export const projects: Project[] = [
     // From Zeki (2026-12-02): 15 min to draft and send a supplement by hand, 5 min per
     // follow-up and per reply logged. Also counted by the workflows' Time Saved nodes in n8n.
     estimate: { saved: "15 min/supplement", basis: "drafting and sending each one by hand, plus 5 min per follow-up and per reply logged" },
-    featured: {
-      tab: "Supplement Tracker",
-      problem:
-        "Supplements sit with the carrier for weeks. Someone has to draft each one from the estimate and photos, remember to chase it, and push back when it comes back short.",
-    },
+    featured: true,
   },
   {
     title: "Lead Warden: AI Lead Follow-Up",
@@ -535,7 +519,7 @@ export const projects: Project[] = [
     tools: ["n8n", "OpenAI", "Gmail", "Slack"],
     liveUrl: "https://leadwarden.vercel.app",
     caseStudy: "ai-lead-follow-up",
-    featured: { tab: "Lead Warden" },
+    featured: true,
   },
   {
     title: "Suit Limitation Tracker",
@@ -550,7 +534,7 @@ export const projects: Project[] = [
     // for each open claim, and 10 min to write up and send each packet task. Also counted by the
     // workflow's Time Saved nodes in n8n.
     estimate: { saved: "10 min/claim checked", basis: "looking up the carrier rule and counting the deadline by hand, plus 10 min per attorney packet task" },
-    featured: { tab: "Suit Limitation" },
+    featured: true,
   },
   // Built 2026-12-02 for a made-up dental clinic. Calls come from a local page, so no live demo.
   {
@@ -562,7 +546,7 @@ export const projects: Project[] = [
       "Ava answers calls for a dental clinic through Vapi: she books appointments in Google Calendar, answers questions only from the clinic's fact sheet, takes messages and flags emergencies to Slack. Three n8n workflows do the work behind each tool and log every call with a summary.",
     result: "Every call answered, nothing booked without a full read-back, and no made-up answers or prices.",
     tools: ["n8n", "Vapi", "OpenAI", "Google Calendar", "Google Sheets", "Slack"],
-    featured: { tab: "Voice Receptionist" },
+    featured: true,
   },
   // Built and tested 2026-12-02 for a made-up wedding photography studio, sample data only.
   // No estimate: the Time Saved minutes in the workflows weren't confirmed as real figures.
@@ -575,7 +559,7 @@ export const projects: Project[] = [
       "Reads each open wedding inquiry's Gmail thread to see who owes a reply. If the couple wrote last and nobody answered, the team gets one alert. If the studio wrote last and the couple went quiet, two follow-ups go out in the same thread. Each send is claimed in a Google Sheet first, and when Gmail times out the workflow checks the thread before trying again.",
     result: "No inquiry slips by unanswered, and no couple ever gets the same follow-up twice, even when Gmail can't say whether it sent.",
     tools: ["n8n", "Gmail", "Google Sheets"],
-    featured: { tab: "Wedding Inquiry" },
+    featured: true,
   },
   {
     title: "AI UGC Content Automation System",

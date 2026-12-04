@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 
 /**
- * One item per slide, with a tab for each item above the card. Shared by the AI apps and
- * the featured workflows.
+ * One item per slide, with a tab for each item above the card. Used by the AI apps.
  *
  * The track is a native horizontal scroll with snap points, so a finger swipe and a
  * trackpad work without any code. Mouse drag, the arrow keys, the tabs and the arrow
@@ -21,7 +20,6 @@ export function Carousel<T>({
   tab,
   slideClassName,
   renderSlide,
-  wrapTabs,
   className,
   style,
 }: {
@@ -34,8 +32,6 @@ export function Carousel<T>({
   tab: (item: T) => string;
   slideClassName: (item: T) => string;
   renderSlide: (item: T, i: number) => ReactNode;
-  /** From md up, let the tabs take a second row instead of scrolling, when there are many. */
-  wrapTabs?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -165,9 +161,7 @@ export function Carousel<T>({
             goTo(next);
             (e.currentTarget.children[next] as HTMLElement).focus({ preventScroll: true });
           }}
-          className={`flex min-w-0 gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-            wrapTabs ? "md:flex-1 md:flex-wrap md:overflow-visible" : ""
-          }`}
+          className="flex min-w-0 gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {items.map((item, i) => {
             const on = i === index;

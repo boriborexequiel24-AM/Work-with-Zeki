@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { sections, toolGroups } from "@/data/content";
-import { Arrow, Container, SectionHeader } from "./ui";
+import { Arrow, Container, PauseButton, SectionHeader } from "./ui";
 
 type ToolGroup = (typeof toolGroups)[number];
 
@@ -37,17 +37,7 @@ export function Tools() {
           >
             {sections.tools.experienceLink} <Arrow />
           </a>
-          {/* Anything that moves by itself needs a way to stop it, also without a mouse. */}
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? "Play the tools carousel" : "Pause the tools carousel"}
-            className="grid size-11 place-items-center md:size-9 rounded-full border border-line-strong text-fg press hover:bg-fg hover:text-bg motion-reduce:hidden"
-          >
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d={paused ? "M4 2.5v11l9-5.5z" : "M4 3h3v10H4zM9 3h3v10H9z"} />
-            </svg>
-          </button>
+          <PauseButton paused={paused} onToggle={() => setPaused((p) => !p)} what="tools carousel" />
         </div>
       </Container>
 
