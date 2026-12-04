@@ -77,7 +77,8 @@ export function Work() {
         role="region"
         aria-label={sections.work.featuredLabel}
         className="marquee flex overflow-hidden py-2"
-        style={{ "--marquee-time": "110s" } as CSSProperties}
+        // No edge fade here, unlike the tools rows.
+        style={{ "--marquee-time": "75s", maskImage: "none" } as CSSProperties}
       >
         <Strip openShot={openShot} />
         <Strip openShot={openShot} copy />
