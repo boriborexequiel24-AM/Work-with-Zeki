@@ -555,6 +555,18 @@ export const projects: Project[] = [
     result: "Every call answered, nothing booked without a full read-back, and no made-up answers or prices.",
     tools: ["n8n", "Vapi", "OpenAI", "Google Calendar", "Google Sheets", "Slack"],
   },
+  // Built and tested 2026-12-02 for a made-up wedding photography studio, sample data only.
+  // No estimate: the Time Saved minutes in the workflows weren't confirmed as real figures.
+  {
+    title: "Wedding Inquiry Follow-Up",
+    images: ["/images/projects/wedding-inquiry-follow-up-n8n.png"],
+    platform: "n8n",
+    category: "Email Automation",
+    summary:
+      "Reads each open wedding inquiry's Gmail thread to see who owes a reply. If the couple wrote last and nobody answered, the team gets one alert. If the studio wrote last and the couple went quiet, two follow-ups go out in the same thread. Each send is claimed in a Google Sheet first, and when Gmail times out the workflow checks the thread before trying again.",
+    result: "No inquiry slips by unanswered, and no couple ever gets the same follow-up twice, even when Gmail can't say whether it sent.",
+    tools: ["n8n", "Gmail", "Google Sheets"],
+  },
   {
     title: "AI UGC Content Automation System",
     images: ["/images/projects/ai-ugc-content-automation.png"],
