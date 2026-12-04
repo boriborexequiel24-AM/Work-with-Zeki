@@ -400,23 +400,23 @@ export const codeProjects: CodeProject[] = [
       "The CRM of Kestrel Studio, a made-up 12-person marketing agency. It follows the work from a first conversation to a signed retainer and its renewal. AI sums up a company's history, drafts the next follow-up, and answers questions about the pipeline through read-only lookups, with links to the records. Nothing is really sent. The demo is public, with no sign-up: play Maya, the Account Director, and change anything in your own private copy.",
     shots: [
       {
-        src: "/images/projects/kestrel-crm.png",
+        src: "/images/projects/kestrel-teal.png",
         caption: "The pipeline: open deals by owner and stage, with totals and overdue next steps",
       },
       {
-        src: "/images/projects/kestrel-crm-home.png",
+        src: "/images/projects/kestrel-teal-home.png",
         caption: "Home: what needs Maya today, and the retainers about to end",
       },
       {
-        src: "/images/projects/kestrel-crm-deal.png",
+        src: "/images/projects/kestrel-teal-deal.png",
         caption: "A deal open beside the board, with its next step, a draft box and an AI summary",
       },
       {
-        src: "/images/projects/kestrel-crm-ask.png",
+        src: "/images/projects/kestrel-teal-ask.png",
         caption: "Ask the pipeline: next month's renewals, with a link to each record",
       },
       {
-        src: "/images/projects/kestrel-crm-phone.png",
+        src: "/images/projects/kestrel-teal-phone.png",
         caption: "The pipeline on a phone, one stage at a time",
         fit: "contain",
       },

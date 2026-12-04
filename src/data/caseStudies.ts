@@ -204,7 +204,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "24 hrs", label: "until each visitor's private copy is cleared" },
     ],
     cover: {
-      src: `${img}kestrel-crm.png`,
+      src: `${img}kestrel-teal.png`,
       alt: "Kestrel Studio CRM: the pipeline, with open deals by owner and stage",
       caption: "The pipeline: open deals by owner and stage, with totals and overdue next steps.",
       width: 1800,
@@ -225,7 +225,7 @@ export const caseStudies: CaseStudy[] = [
           "Ask the pipeline answers questions such as \"What renews next month?\" with links to the records.",
         ],
         image: {
-          src: `${img}kestrel-crm-ask.png`,
+          src: `${img}kestrel-teal-ask.png`,
           alt: "Ask the pipeline answering a question about next month's renewals",
           caption: "Ask the pipeline: next month's renewals, with a link to each record.",
           width: 1800,
