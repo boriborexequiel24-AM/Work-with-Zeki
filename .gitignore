@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local-only Claude notes
 CLAUDE.local.md
+
+# Playwright CLI snapshots and screenshots
+.playwright-cli/
