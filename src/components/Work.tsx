@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState, type CSSProperties, type MouseEvent } from "react";
 import { projects, sections, type Project } from "@/data/content";
 import { imageReady } from "@/lib/transition";
-import { ButtonLink, Container, SectionHeader } from "./ui";
+import { ButtonLink, Section, SectionHeader } from "./ui";
 import { useViewer } from "./WorkflowViewer";
 
 // A few workflows are shown large; everything else is a short list below them.
@@ -37,80 +37,78 @@ export function Work() {
   }
 
   return (
-    <section id="work" className="scroll-mt-20 py-24 sm:py-32">
-      <Container>
-        <SectionHeader
-          flow="branch"
-          title={sections.work.title}
-          intro={`${projects.length} ${sections.work.intro}`}
-        />
+    <Section id="work">
+      <SectionHeader
+        flow="branch"
+        title={sections.work.title}
+        intro={`${projects.length} ${sections.work.intro}`}
+      />
 
-        <ul aria-label={sections.work.featuredLabel} className="mt-14 grid gap-6 md:grid-cols-2">
-          {featured.map((p) => (
+      <ul aria-label={sections.work.featuredLabel} className="mt-14 grid gap-6 md:grid-cols-2">
+        {featured.map((p) => (
+          <li
+            key={p.title}
+            data-reveal=""
+            className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface"
+          >
+            <Cover p={p} openShot={openShot} />
+            <Details p={p} openShot={openShot} />
+          </li>
+        ))}
+      </ul>
+
+      <div data-more="" className="mt-20 scroll-mt-24">
+        <h3 className="mb-3 text-xl font-semibold tracking-tight">{sections.work.moreTitle}</h3>
+        <ul data-reveal="" className="grid gap-x-12 lg:grid-cols-2">
+          {rest.map((p, n) => (
             <li
               key={p.title}
-              data-reveal=""
-              className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface"
+              className={`flex items-start gap-4 border-b border-line py-5 ${!expanded && n >= FIRST ? "max-sm:hidden" : ""}`}
             >
-              <Cover p={p} openShot={openShot} />
-              <Details p={p} openShot={openShot} />
+              <button
+                type="button"
+                onClick={(e) => open(openShot, e.currentTarget, p)}
+                onPointerEnter={() => void imageReady(p.images[0], 0)}
+                className="group min-w-0 flex-1 cursor-zoom-in text-left"
+              >
+                <span className="block font-medium text-balance transition-colors group-hover:text-accent">
+                  {p.title}
+                </span>
+                <span className="mt-1 block text-sm text-pretty text-muted">{p.result}</span>
+                {/* The name is the visible text plus this hint, so a screen reader hears the result too. */}
+                <span className="sr-only">(opens the workflow full size)</span>
+              </button>
+              <div className="flex shrink-0 flex-col items-end gap-2 pt-0.5 text-xs">
+                <span className="font-mono text-subtle">{p.platform}</span>
+                {p.caseStudy && (
+                  <a
+                    href={`/work/${p.caseStudy}`}
+                    // At least 24px tall to tap, without moving the text.
+                    className="-my-1 inline-flex min-h-6 items-center font-medium text-accent underline-offset-4 hover:underline"
+                  >
+                    {sections.caseStudy.shortLink}
+                  </a>
+                )}
+              </div>
             </li>
           ))}
         </ul>
+        {rest.length > FIRST && (
+          <div className="mt-6 flex justify-center sm:hidden">
+            <button
+              type="button"
+              aria-expanded={expanded}
+              onClick={toggle}
+              className="press inline-flex min-h-11 items-center rounded-lg border border-line-strong px-5 text-sm font-medium hover:border-fg/40 hover:bg-surface"
+            >
+              {expanded ? sections.work.showFewer : `${sections.work.showAll[0]} ${rest.length} ${sections.work.showAll[1]}`}
+            </button>
+          </div>
+        )}
+      </div>
 
-        <div data-more="" className="mt-20 scroll-mt-24">
-          <h3 className="mb-3 text-xl font-semibold tracking-tight">{sections.work.moreTitle}</h3>
-          <ul data-reveal="" className="grid gap-x-12 lg:grid-cols-2">
-            {rest.map((p, n) => (
-              <li
-                key={p.title}
-                className={`flex items-start gap-4 border-b border-line py-5 ${!expanded && n >= FIRST ? "max-sm:hidden" : ""}`}
-              >
-                <button
-                  type="button"
-                  onClick={(e) => open(openShot, e.currentTarget, p)}
-                  onPointerEnter={() => void imageReady(p.images[0], 0)}
-                  className="group min-w-0 flex-1 cursor-zoom-in text-left"
-                >
-                  <span className="block font-medium text-balance transition-colors group-hover:text-accent">
-                    {p.title}
-                  </span>
-                  <span className="mt-1 block text-sm text-pretty text-muted">{p.result}</span>
-                  {/* The name is the visible text plus this hint, so a screen reader hears the result too. */}
-                  <span className="sr-only">(opens the workflow full size)</span>
-                </button>
-                <div className="flex shrink-0 flex-col items-end gap-2 pt-0.5 text-xs">
-                  <span className="font-mono text-subtle">{p.platform}</span>
-                  {p.caseStudy && (
-                    <a
-                      href={`/work/${p.caseStudy}`}
-                      // At least 24px tall to tap, without moving the text.
-                      className="-my-1 inline-flex min-h-6 items-center font-medium text-accent underline-offset-4 hover:underline"
-                    >
-                      {sections.caseStudy.shortLink}
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-          {rest.length > FIRST && (
-            <div className="mt-6 flex justify-center sm:hidden">
-              <button
-                type="button"
-                aria-expanded={expanded}
-                onClick={toggle}
-                className="press inline-flex min-h-11 items-center rounded-lg border border-line-strong px-5 text-sm font-medium hover:border-fg/40 hover:bg-surface"
-              >
-                {expanded ? sections.work.showFewer : `${sections.work.showAll[0]} ${rest.length} ${sections.work.showAll[1]}`}
-              </button>
-            </div>
-          )}
-        </div>
-
-        {viewer}
-      </Container>
-    </section>
+      {viewer}
+    </Section>
   );
 }
 

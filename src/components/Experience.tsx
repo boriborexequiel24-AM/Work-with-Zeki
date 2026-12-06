@@ -11,7 +11,15 @@ export function Experience() {
           <li key={e.role} data-reveal="" className="grid gap-6 border-b border-line py-10 sm:py-12 lg:grid-cols-[240px_1fr]">
             <div className="font-mono text-xs text-subtle">
               <p className="text-muted">{e.period}</p>
-              <p className="mt-1">{e.location}</p>
+              {/* Each part stays whole, so a long one moves to its own line instead of splitting. */}
+              <p className="mt-1">
+                {e.location.split(" · ").map((part, i) => (
+                  <span key={part}>
+                    {i > 0 && " · "}
+                    <span className="whitespace-nowrap">{part}</span>
+                  </span>
+                ))}
+              </p>
             </div>
             <div>
               <h3 className="text-xl font-medium text-balance">{e.role}</h3>

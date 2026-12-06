@@ -35,13 +35,13 @@ export function Contact() {
       // An error page from the host isn't JSON. Only our own API's text is shown to visitors.
       const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (!res.ok || !data?.ok) {
-        setStatus({ state: "error", message: data?.error ?? "Couldn't send right now." });
+        setStatus({ state: "error", message: data?.error ?? sections.contact.sendFailed });
         return;
       }
       form.reset();
       setStatus({ state: "sent" });
     } catch {
-      setStatus({ state: "error", message: "Couldn't reach the server. Check your connection and try again." });
+      setStatus({ state: "error", message: sections.contact.offline });
     }
   }
 
@@ -120,11 +120,11 @@ export function Contact() {
             </h3>
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block">
-                <span className={label}>Name</span>
+                <span className={label}>{copy.nameLabel}</span>
                 <input name="name" required autoComplete="name" className={field} />
               </label>
               <label className="block">
-                <span className={label}>Email</span>
+                <span className={label}>{copy.emailLabel}</span>
                 <input name="email" type="email" required autoComplete="email" className={field} />
               </label>
             </div>
@@ -148,7 +148,7 @@ export function Contact() {
               disabled={sending}
               className={`${profile.booking ? outlined : filled} w-full disabled:cursor-wait disabled:opacity-60`}
             >
-              {sending ? "Sending…" : <>Send message <Arrow /></>}
+              {sending ? copy.sending : <>{copy.send} <Arrow /></>}
             </button>
             <p role="status" aria-live="polite" className="min-h-4 text-sm">
               {status.state === "sent" && (
@@ -176,7 +176,7 @@ export function Contact() {
               )}
               {status.state === "error" && (
                 <span className="text-danger">
-                  {status.message} You can also email me at{" "}
+                  {status.message} {copy.emailFallback}{" "}
                   <a href={`mailto:${profile.email}`} className="underline">
                     {profile.email}
                   </a>

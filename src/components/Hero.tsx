@@ -110,7 +110,7 @@ export function Hero() {
             {figures.map((s, i) => (
               <div key={s.label} style={delay(560 + i * 50)} className="enter flex flex-col-reverse justify-end">
                 {/* Narrow enough that every label takes two lines. */}
-                <dt className="mt-1 max-w-28 font-mono text-xs tracking-wide text-subtle uppercase">{s.label}</dt>
+                <dt className="mt-1 max-w-28 font-mono text-balance text-xs tracking-wide text-subtle uppercase">{s.label}</dt>
                 <dd className="text-2xl font-semibold tabular-nums">{s.value}</dd>
               </div>
             ))}

@@ -119,9 +119,17 @@ export const sections = {
     messageLink: "Send a message",
     directLabel: "Or reach me directly",
     cvLink: "CV",
+    nameLabel: "Name",
+    emailLabel: "Email",
     messageLabel: "What can I help with?",
     messagePlaceholder: "A role you're hiring for, or a process that takes too much of your week.",
+    send: "Send message",
+    sending: "Sending…",
     sent: "Thanks, your message is in. I'll get back to you within one business day.",
+    // Shown when the message didn't go through, followed by the email fallback.
+    sendFailed: "Couldn't send right now.",
+    offline: "Couldn't reach the server. Check your connection and try again.",
+    emailFallback: "You can also email me at",
   },
 };
 
@@ -651,7 +659,7 @@ export const projects: Project[] = [
     tools: ["Make", "Asana", "Xero", "Google Sheets"],
   },
   {
-    title: "Auto Sort Gmail Attachments",
+    title: "Auto-Sort Gmail Attachments",
     images: ["/images/projects/auto-sort-gmail-attachments.png"],
     platform: "Make",
     category: "Email Automation",
@@ -679,7 +687,7 @@ export const projects: Project[] = [
     tools: ["Zapier", "Google Drive", "AI by Zapier", "LinkedIn"],
   },
   {
-    title: "Lead Capture With Instant Follow-Up",
+    title: "Lead Capture with Instant Follow-Up",
     images: ["/images/projects/lead-capture-part1.png", "/images/projects/lead-capture-part2.png"],
     platform: "GoHighLevel",
     category: "CRM Automation",
