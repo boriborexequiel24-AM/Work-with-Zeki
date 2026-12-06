@@ -18,14 +18,7 @@ const count = (text: string) => text.split(" ").length;
 
 function Portrait() {
   return (
-    <figure className="portrait mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-surface lg:mx-0 lg:ml-auto">
-      <div className="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-xs text-subtle">
-        <span>~/zeki</span>
-        <span className="flex items-center gap-1.5">
-          <span className="animate-blink size-1.5 rounded-full bg-accent" />
-          available
-        </span>
-      </div>
+    <figure className="portrait mx-auto w-full max-w-sm lg:mx-0 lg:ml-auto">
       <Image
         src={profile.photo}
         alt={`Portrait of ${profile.name}`}
@@ -33,11 +26,15 @@ function Portrait() {
         height={1206}
         priority
         sizes="(min-width: 1024px) 384px, 90vw"
-        className="aspect-[4/5] w-full object-cover object-top"
+        className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
       />
-      <figcaption className="border-t border-line px-4 py-3 font-mono text-xs">
-        <span className="text-fg">{profile.name}</span>
-        <span className="block text-subtle">{profile.role}</span>
+      <figcaption className="mt-4 text-sm">
+        <span className="block font-medium">{profile.name}</span>
+        <span className="block text-muted">{profile.role}</span>
+        <span className="mt-2 flex items-center gap-2 text-muted">
+          <span className="animate-blink size-1.5 rounded-full bg-accent" aria-hidden="true" />
+          {profile.availability}
+        </span>
       </figcaption>
     </figure>
   );
@@ -57,9 +54,6 @@ export function Hero() {
     <section id="top" className="dots">
       <Container className="grid items-center gap-14 pt-16 pb-20 sm:pt-24 lg:grid-cols-[1.4fr_1fr] lg:pb-28">
         <div>
-          <p className="enter mb-6 font-mono text-xs text-accent">
-            <span className="text-subtle">{"//"}</span> {profile.availability.toLowerCase()}
-          </p>
           <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             <Words text={before} from={0} />{" "}
             <span className="text-accent">

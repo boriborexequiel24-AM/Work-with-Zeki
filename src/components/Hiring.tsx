@@ -12,9 +12,7 @@ export function Hiring() {
   return (
     <Section id="hiring" className="border-t border-line">
       <SectionHeader
-        index="04"
         flow="merge"
-        eyebrow={sections.hiring.eyebrow}
         title={sections.hiring.title}
         intro={sections.hiring.intro}
       />

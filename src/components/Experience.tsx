@@ -4,11 +4,11 @@ import { Section, SectionHeader, Tag } from "./ui";
 export function Experience() {
   return (
     <Section id="experience" className="border-t border-line">
-      <SectionHeader index="03" flow="line" {...sections.experience} />
+      <SectionHeader flow="line" title={sections.experience.title} />
 
-      <ol className="space-y-6">
+      <ol className="border-t border-line">
         {experience.map((e) => (
-          <li key={e.role} data-reveal="" className="grid gap-6 rounded-2xl border border-line bg-surface p-7 sm:p-9 lg:grid-cols-[240px_1fr]">
+          <li key={e.role} data-reveal="" className="grid gap-6 border-b border-line py-10 sm:py-12 lg:grid-cols-[240px_1fr]">
             <div className="font-mono text-xs text-subtle">
               <p className="text-muted">{e.period}</p>
               <p className="mt-1">{e.location}</p>

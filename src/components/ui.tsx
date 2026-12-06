@@ -25,16 +25,12 @@ export function Section({
 }
 
 export function SectionHeader({
-  index,
-  eyebrow,
   title,
   intro,
   className = "mb-14",
   flow,
   enter,
 }: {
-  index: string;
-  eyebrow: string;
   title: ReactNode;
   intro?: string;
   /** Replaces the space below the header. */
@@ -53,14 +49,11 @@ export function SectionHeader({
       } ${className}`}
     >
       <div className="max-w-2xl">
-        <p className="line mb-4 font-mono text-xs tracking-widest text-accent uppercase">
-          <span className="text-subtle">{index} /</span> {eyebrow}
-        </p>
-        <h2 style={delay(80)} className="line text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        <h2 className="line text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
           {title}
         </h2>
         {intro && (
-          <p style={delay(160)} className="line mt-4 text-lg text-pretty text-muted">
+          <p style={delay(100)} className="line mt-4 text-lg text-pretty text-muted">
             {intro}
           </p>
         )}

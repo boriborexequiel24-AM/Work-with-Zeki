@@ -54,7 +54,6 @@ export const sections = {
     cvLink: "View my CV",
   },
   aiApps: {
-    eyebrow: "Built with Claude Code",
     title: "AI apps and agents, shipped as working software.",
     intro:
       "These are applications, not platform workflows. I design and write them with Claude Code, the source is public, and the demos are live for anyone to try.",
@@ -62,14 +61,12 @@ export const sections = {
     codeLink: "Read the code",
   },
   tools: {
-    eyebrow: "Stack",
     title: "The tools I wire together.",
     intro: "Platform-agnostic: I pick the right tool for the job, then connect it to everything else.",
     workLink: "See workflows",
     experienceLink: "See experience",
   },
   work: {
-    eyebrow: "Selected work",
     // Some covers show a workflow that is switched off, so don't say they all run in production.
     title: "Automations I've designed and built.",
     // The number of projects goes in front.
@@ -80,11 +77,10 @@ export const sections = {
     featuredLabel: "Featured workflows",
     moreTitle: "More workflows",
   },
-  experience: { eyebrow: "Experience", title: "Where I've done the work." },
+  experience: { title: "Where I've done the work." },
   // One line under Experience. It has to match `certifications`, which search engines get.
   certified: "Certified in AI automation with n8n, Make and Zapier (Technical Virtual Assistants PH, 2025).",
   hiring: {
-    eyebrow: "Hiring",
     title: "Let's start with a conversation.",
     intro:
       "I'm open to a role on a team and to contract work. The fastest way to find out if I'm a fit is twenty minutes talking about the actual process.",
@@ -97,7 +93,7 @@ export const sections = {
     newTab: "Open in a new tab",
     contactLabel: "Calendar",
   },
-  faq: { eyebrow: "Questions", title: "Quick answers before you write." },
+  faq: { title: "Quick answers before you write." },
   caseStudy: {
     link: "Read the case study",
     shortLink: "Case study",
@@ -111,7 +107,6 @@ export const sections = {
     more: "More case studies",
   },
   contact: {
-    eyebrow: "Contact",
     title: "Have a process that eats your team's time?",
     titleAccent: "Let's automate it.",
     intro:

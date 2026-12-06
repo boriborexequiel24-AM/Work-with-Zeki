@@ -26,9 +26,7 @@ export function Work() {
     <section id="work" className="scroll-mt-20 py-24 sm:py-32">
       <Container>
         <SectionHeader
-          index="02"
           flow="branch"
-          eyebrow={sections.work.eyebrow}
           title={sections.work.title}
           intro={`${projects.length} ${sections.work.intro}`}
         />

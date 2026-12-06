@@ -18,8 +18,6 @@ export function Tools() {
     <section id="stack" className="scroll-mt-16 border-y border-line bg-surface py-14">
       <Container className="mb-8 flex flex-col gap-x-10 gap-y-6 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeader
-          index="02"
-          eyebrow={sections.tools.eyebrow}
           title={sections.tools.title}
           intro={sections.tools.intro}
           className=""

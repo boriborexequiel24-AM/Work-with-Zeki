@@ -12,10 +12,8 @@ export function AiApps() {
       <span id="agentic" aria-hidden="true" className="block scroll-mt-20" />
       <Section id="ai-apps">
         <SectionHeader
-          index="01"
           flow="agent"
           enter={650}
-          eyebrow={sections.aiApps.eyebrow}
           title={sections.aiApps.title}
           intro={sections.aiApps.intro}
         />

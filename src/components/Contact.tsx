@@ -48,8 +48,6 @@ export function Contact() {
       <div className="grid gap-14 lg:grid-cols-2">
         <div>
           <SectionHeader
-            index="06"
-            eyebrow={sections.contact.eyebrow}
             title={
               <>
                 {sections.contact.title} <span className="text-accent">{sections.contact.titleAccent}</span>

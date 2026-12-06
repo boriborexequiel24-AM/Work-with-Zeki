@@ -30,9 +30,9 @@ export function ProjectCarousel({ projects }: { projects: CodeProject[] }) {
             <h3 className="mt-4 text-2xl font-medium tracking-tight text-balance">{p.title}</h3>
             <p className="mt-3 text-sm text-pretty text-muted">{p.summary}</p>
 
-            <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+            <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6">
               {p.facts.map((f) => (
-                <li key={f.label} className="bg-surface p-4 sm:p-5">
+                <li key={f.label}>
                   <p className="text-lg font-semibold tracking-tight text-accent tabular-nums sm:text-xl">
                     {f.value}
                   </p>
