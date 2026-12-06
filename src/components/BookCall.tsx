@@ -31,9 +31,16 @@ export function BookCall({ className, compact = false }: { className: string; co
           strokeLinejoin="round"
         />
       </svg>
-      {copy.label}
-      {/* The nav's button is short on a phone: no arrow there. */}
-      {!compact && <Arrow />}
+      {compact ? (
+        // In the nav: no arrow, and only the icon when large text leaves no room for the words
+        // (the nav is a container, see Nav.tsx). Screen readers still hear the label.
+        <span className="@max-[18rem]:sr-only">{copy.label}</span>
+      ) : (
+        <>
+          {copy.label}
+          <Arrow />
+        </>
+      )}
     </>
   );
 

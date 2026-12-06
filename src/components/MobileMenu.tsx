@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { nav } from "@/data/content";
 import { useActiveSection } from "@/lib/useActiveSection";
+import { ThemeToggle } from "./ThemeToggle";
 
 // The section links for phones, where the row in Nav doesn't fit.
 export function MobileMenu({ base }: { base: string }) {
@@ -62,11 +63,16 @@ export function MobileMenu({ base }: { base: string }) {
             href={base + item.href}
             onClick={() => setOpen(false)}
             aria-current={active === item.href ? "location" : undefined}
-            className="block border-b border-line py-3.5 text-base text-muted transition-colors last:border-b-0 hover:text-fg aria-[current]:text-accent"
+            className="block border-b border-line py-3.5 text-base text-muted transition-colors last-of-type:border-b-0 hover:text-fg aria-[current]:text-accent"
           >
             {item.label}
           </a>
         ))}
+        {/* Here only when large text pushes the switch out of the bar (see Nav.tsx). */}
+        <div className="hidden items-center justify-between border-t border-line py-2 text-base text-muted @max-[12.5rem]:flex">
+          Theme
+          <ThemeToggle />
+        </div>
       </nav>
     </div>
   );

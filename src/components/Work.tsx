@@ -70,20 +70,22 @@ export function Work() {
                   type="button"
                   onClick={(e) => open(openShot, e.currentTarget, p)}
                   onPointerEnter={() => void imageReady(p.images[0], 0)}
-                  aria-label={`${p.title}: see the workflow full size`}
                   className="group min-w-0 flex-1 cursor-zoom-in text-left"
                 >
                   <span className="block font-medium text-balance transition-colors group-hover:text-accent">
                     {p.title}
                   </span>
                   <span className="mt-1 block text-sm text-pretty text-muted">{p.result}</span>
+                  {/* The name is the visible text plus this hint, so a screen reader hears the result too. */}
+                  <span className="sr-only">(opens the workflow full size)</span>
                 </button>
                 <div className="flex shrink-0 flex-col items-end gap-2 pt-0.5 text-xs">
                   <span className="font-mono text-subtle">{p.platform}</span>
                   {p.caseStudy && (
                     <a
                       href={`/work/${p.caseStudy}`}
-                      className="font-medium text-accent underline-offset-4 hover:underline"
+                      // At least 24px tall to tap, without moving the text.
+                      className="-my-1 inline-flex min-h-6 items-center font-medium text-accent underline-offset-4 hover:underline"
                     >
                       {sections.caseStudy.shortLink}
                     </a>

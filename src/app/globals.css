@@ -271,7 +271,8 @@ html:has(dialog[open]) {
 @keyframes word {
   from { opacity: 0; translate: 0 0.5em; }
 }
-.word { display: inline-block; animation: word 800ms var(--motion-ease) var(--d) backwards; }
+/* max-width: a word too long for the line (very large text) wraps instead of widening the page */
+.word { display: inline-block; max-width: 100%; animation: word 800ms var(--motion-ease) var(--d) backwards; }
 
 @keyframes curtain {
   from { scale: 1 1; }

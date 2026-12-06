@@ -11,7 +11,7 @@ export function Faq() {
         {faq.map((f) => (
           <details key={f.question} className="group border-b border-line">
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 font-medium transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
-              <h3 className="text-pretty">{f.question}</h3>
+              <h3 className="text-balance">{f.question}</h3>
               <svg
                 className="shrink-0 text-subtle transition-transform group-open:rotate-45 motion-reduce:transition-none"
                 width="16"

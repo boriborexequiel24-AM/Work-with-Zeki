@@ -80,10 +80,11 @@ export function Hero() {
   return (
     <section id="top" className="dots">
       <Container className="grid items-center gap-14 pt-16 pb-20 sm:pt-24 lg:grid-cols-[1.4fr_1fr] lg:pb-28">
-        <div>
+        {/* min-w-0: a long word at large text sizes wraps instead of widening the page. */}
+        <div className="min-w-0">
           <Byline />
           {/* A touch smaller beside the portrait on wide screens, so the line sets in three lines, not four. */}
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl xl:text-[3.25rem] xl:leading-none">
+          <h1 className="text-4xl font-semibold tracking-tight text-balance break-words sm:text-6xl xl:text-[3.25rem] xl:leading-none">
             <Words text={before} from={0} />{" "}
             <span className="text-accent">
               <Words text={accent} from={count(before)} />

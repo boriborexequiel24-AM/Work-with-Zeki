@@ -14,9 +14,9 @@ export function Experience() {
               <p className="mt-1">{e.location}</p>
             </div>
             <div>
-              <h3 className="text-xl font-medium">{e.role}</h3>
+              <h3 className="text-xl font-medium text-balance">{e.role}</h3>
               <p className="mt-1 text-sm text-accent">{e.org}</p>
-              <p className="mt-4 text-pretty text-muted">{e.summary}</p>
+              <p className="mt-4 max-w-xl text-pretty text-muted">{e.summary}</p>
 
               <ul className="mt-6 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
                 {e.highlights.map((h) => (

@@ -71,8 +71,8 @@ export function Contact() {
         </ul>
 
         <div className="mt-16 grid gap-14 lg:grid-cols-2 lg:gap-20">
-          <div data-reveal="">
-            <h3 className="text-xl font-semibold tracking-tight text-balance">{engagement.intro.title}</h3>
+          <div data-reveal="" className="min-w-0">
+            <h3 className="text-xl font-semibold tracking-tight text-balance break-words">{engagement.intro.title}</h3>
             <p className="mt-3 text-pretty text-muted">{engagement.intro.body}</p>
             <div className="mt-7">
               <BookCall className={filled} />

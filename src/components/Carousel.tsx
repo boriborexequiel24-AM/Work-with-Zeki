@@ -233,7 +233,7 @@ export function Carousel<T>({
         }`}
       >
         {items.map((item, i) => (
-          <article
+          <div
             key={tab(item)}
             id={`${id}-${i}`}
             role="tabpanel"
@@ -243,7 +243,7 @@ export function Carousel<T>({
             className={`w-full shrink-0 snap-start ${slideClassName(item)}`}
           >
             {renderSlide(item, i)}
-          </article>
+          </div>
         ))}
       </div>
     </div>
