@@ -1,4 +1,4 @@
-import { certifications, profile, sections, seo, toolGroups } from "@/data/content";
+import { certifications, profile, sections, seo } from "@/data/content";
 import type { CaseStudy } from "@/data/caseStudies";
 
 // What the pages say about themselves to search engines (schema.org, as JSON-LD). It must
@@ -20,7 +20,7 @@ const person = {
   email: `mailto:${profile.email}`,
   homeLocation: { "@type": "Country", name: profile.country },
   sameAs: [profile.linkedin, profile.github],
-  knowsAbout: [...seo.topics, ...toolGroups.flatMap((g) => g.tools)],
+  knowsAbout: [...seo.topics, ...seo.tools],
   hasCredential: certifications.map((c) => ({
     "@type": "EducationalOccupationalCredential",
     name: c.title,

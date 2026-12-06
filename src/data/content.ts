@@ -31,6 +31,9 @@ export const seo = {
     "AI automation specialist in the Philippines, working remotely. I build n8n, Make and Zapier workflows, AI agents and custom apps. Live demos to try.",
   otherNames: ["Zeki", "Zeki Boribor", "Exequiel Boribor"],
   topics: ["Workflow automation", "AI automation", "AI agents", "CRM automation", "AI document processing"],
+  // The tools named in the FAQ's "Which tools do you work with?" answer. Search engines
+  // may only be told what a visitor can see, so keep the two in step.
+  tools: ["n8n", "Make", "Zapier", "GoHighLevel", "OpenAI", "Claude", "Gemini", "Next.js", "Supabase"],
   // The codes from Google Search Console and Bing Webmaster Tools ("HTML tag" method).
   // They are public. Empty leaves the tag out.
   googleVerification: "ygvbe1cqnEkV2PBohRwz9Cu-qxnUPusaOBEQJrRhZVU" as string,
@@ -70,16 +73,16 @@ export const sections = {
     // Some covers show a workflow that is switched off, so don't say they all run in production.
     title: "Automations I've designed and built.",
     // The number of projects goes in front.
-    intro: "workflows. Here's what each one does, what it gives the business, and the stack behind it. Click one to see it full size.",
+    intro: "workflows. Here's what each one does and what it gives the business. Click one to see it full size.",
     resultLabel: "Result:",
-    demoLink: "Try the live demo",
-    // The number goes in between.
-    showAll: ["Show all", "workflows"],
-    showFewer: "Show fewer",
+    // For a featured workflow with no case study: opens its screenshot.
+    workflowLink: "See the workflow",
     featuredLabel: "Featured workflows",
     moreTitle: "More workflows",
   },
   experience: { eyebrow: "Experience", title: "Where I've done the work." },
+  // One line under Experience. It has to match `certifications`, which search engines get.
+  certified: "Certified in AI automation with n8n, Make and Zapier (Technical Virtual Assistants PH, 2025).",
   hiring: {
     eyebrow: "Hiring",
     title: "Let's start with a conversation.",
@@ -467,8 +470,14 @@ export type Project = {
   liveUrl?: string;
   /** Its page in caseStudies.ts. */
   caseStudy?: string;
-  /** In the moving strip at the top of Work, in list order. The rest go in the grid below it. */
+  /** Shown large at the top of Work, in list order. The rest go in the list below them. */
   featured?: boolean;
+  /**
+   * The part of the cover a featured card zooms in on, so the canvas is readable at card
+   * size: x and y are the point that stays put (in %), zoom how far in. The full
+   * screenshot still opens on click.
+   */
+  focus?: { x: number; y: number; zoom: number };
 };
 
 export const projects: Project[] = [
@@ -486,6 +495,7 @@ export const projects: Project[] = [
     estimate: { saved: "8+ hrs/week", basis: "20 to 40 carrier emails/day × 5 to 10 min each" },
     caseStudy: "insurance-email-automation",
     featured: true,
+    focus: { x: 14, y: 60, zoom: 2 },
   },
   // The n8n side of two projects in `codeProjects`. Each cover is that project's own
   // n8n screenshots, stacked on one canvas at the same zoom.
@@ -500,7 +510,6 @@ export const projects: Project[] = [
     tools: ["n8n", "OpenAI", "Slack", "Xero"],
     liveUrl: "https://ai-invoice-processing-six.vercel.app",
     caseStudy: "ai-invoice-processing",
-    featured: true,
   },
   {
     title: "Supplement Tracker",
@@ -515,6 +524,7 @@ export const projects: Project[] = [
     // follow-up and per reply logged. Also counted by the workflows' Time Saved nodes in n8n.
     estimate: { saved: "15 min/supplement", basis: "drafting and sending each one by hand, plus 5 min per follow-up and per reply logged" },
     featured: true,
+    focus: { x: 76, y: 20, zoom: 2 },
   },
   {
     title: "Lead Warden: AI Lead Follow-Up",
@@ -527,7 +537,6 @@ export const projects: Project[] = [
     tools: ["n8n", "OpenAI", "Gmail", "Slack"],
     liveUrl: "https://leadwarden.vercel.app",
     caseStudy: "ai-lead-follow-up",
-    featured: true,
   },
   {
     title: "Suit Limitation Tracker",
@@ -543,6 +552,7 @@ export const projects: Project[] = [
     // workflow's Time Saved nodes in n8n.
     estimate: { saved: "10 min/claim checked", basis: "looking up the carrier rule and counting the deadline by hand, plus 10 min per attorney packet task" },
     featured: true,
+    focus: { x: 94, y: 40, zoom: 2 },
   },
   // Built 2026-12-02 for a made-up dental clinic. Calls come from a local page, so no live demo.
   {
@@ -554,7 +564,6 @@ export const projects: Project[] = [
       "Ava answers calls for a dental clinic through Vapi: she books appointments in Google Calendar, answers questions only from the clinic's fact sheet, takes messages and flags emergencies to Slack. Three n8n workflows do the work behind each tool and log every call with a summary.",
     result: "Every call answered, nothing booked without a full read-back, and no made-up answers or prices.",
     tools: ["n8n", "Vapi", "OpenAI", "Google Calendar", "Google Sheets", "Slack"],
-    featured: true,
   },
   // Built and tested 2026-12-02 for a made-up wedding photography studio, sample data only.
   // No estimate: the Time Saved minutes in the workflows weren't confirmed as real figures.
@@ -568,6 +577,7 @@ export const projects: Project[] = [
     result: "No inquiry slips by unanswered, and no couple ever gets the same follow-up twice, even when Gmail can't say whether it sent.",
     tools: ["n8n", "Gmail", "Google Sheets"],
     featured: true,
+    focus: { x: 38, y: 0, zoom: 2 },
   },
   {
     title: "AI UGC Content Automation System",

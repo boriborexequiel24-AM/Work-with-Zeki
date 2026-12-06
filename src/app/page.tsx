@@ -9,7 +9,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
 import { Reveal } from "@/components/Reveal";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { Tools } from "@/components/Tools";
 import { Work } from "@/components/Work";
 import { homeData } from "@/lib/structuredData";
 
@@ -21,7 +20,6 @@ export default function Home() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <AiApps />
-        <Tools />
         <Work />
         <Experience />
         <Hiring />

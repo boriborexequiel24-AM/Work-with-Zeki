@@ -1,147 +1,82 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type CSSProperties, type MouseEvent } from "react";
-import { projects, sections, type Platform, type Project } from "@/data/content";
-import { imageReady, now, withTransition } from "@/lib/transition";
-import { FeaturedStrip } from "./FeaturedStrip";
-import { ButtonLink, Container, DemoLink, SectionHeader, Tag } from "./ui";
+import type { CSSProperties } from "react";
+import { projects, sections, type Project } from "@/data/content";
+import { imageReady } from "@/lib/transition";
+import { ButtonLink, Container, SectionHeader } from "./ui";
 import { useViewer } from "./WorkflowViewer";
 
-const filters: ("All" | Platform)[] = [
-  "All",
-  "n8n",
-  "Make",
-  "Zapier",
-  "GoHighLevel",
-];
-
-// How many show before "Show all". The rest is in the page, just hidden.
-const FIRST = 6;
-
-// Each card keeps one name across filter changes, so the browser can move it.
-const cardName = (title: string) => `work-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-
-// The featured workflows drift past at the top; everything else is the grid below it.
+// A few workflows are shown large; everything else is a short list below them.
 const featured = projects.filter((p) => p.featured);
 const rest = projects.filter((p) => !p.featured);
 
 type OpenShot = ReturnType<typeof useViewer>["openShot"];
 
+/** Opens a project's first screenshot in the viewer, growing out of `from`. */
+function open(openShot: OpenShot, from: HTMLElement, p: Project) {
+  const part = p.images.length > 1 ? ", part 1" : "";
+  openShot(from, { src: p.images[0], title: p.title + part, alt: `${p.title} workflow in ${p.platform}${part}` });
+}
+
 export function Work() {
-  const [active, setActive] = useState<(typeof filters)[number]>("All");
-  const [expanded, setExpanded] = useState(false);
   const { openShot, viewer } = useViewer();
-  const visible = active === "All" ? rest : rest.filter((p) => p.platform === active);
-
-  function pick(filter: (typeof filters)[number]) {
-    withTransition("filter", () =>
-      now(() => {
-        setActive(filter);
-        setExpanded(false);
-      }),
-    );
-  }
-
-  function toggleAll(e: MouseEvent<HTMLButtonElement>) {
-    const list = e.currentTarget.closest("[data-more]");
-    const closing = expanded;
-    withTransition("filter", () => {
-      now(() => setExpanded(!closing));
-      // The cards that were on screen are gone, so go back to where the list starts.
-      if (closing) list?.scrollIntoView({ behavior: "instant" });
-    });
-  }
 
   return (
     <section id="work" className="scroll-mt-20 py-24 sm:py-32">
       <Container>
         <SectionHeader
-          index="03"
+          index="02"
           flow="branch"
           eyebrow={sections.work.eyebrow}
           title={sections.work.title}
           intro={`${projects.length} ${sections.work.intro}`}
         />
-      </Container>
 
-      <FeaturedStrip
-        items={featured}
-        label={sections.work.featuredLabel}
-        keyOf={(p) => p.title}
-        renderItem={(p) => (
-          <li className="lift flex w-[19rem] shrink-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong sm:w-[22rem]">
-            <div className="flex aspect-[16/9] overflow-hidden border-b border-line bg-bg">
-              <Shot p={p} src={p.images[0]} openShot={openShot} />
-            </div>
-            <Details p={p} />
-          </li>
-        )}
-      />
+        <ul aria-label={sections.work.featuredLabel} className="mt-14 grid gap-6 md:grid-cols-2">
+          {featured.map((p) => (
+            <li
+              key={p.title}
+              data-reveal=""
+              className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface"
+            >
+              <Cover p={p} openShot={openShot} />
+              <Details p={p} openShot={openShot} />
+            </li>
+          ))}
+        </ul>
 
-      <Container>
-        <div data-more="" className="scroll-mt-24">
-          <h3 className="mt-16 mb-5 font-mono text-xs tracking-wider text-subtle uppercase">
-            {sections.work.moreTitle}
-          </h3>
-
-          <div role="group" aria-label="Filter by platform" className="mb-8 flex flex-wrap gap-2">
-            {filters.map((f) => {
-              const count = f === "All" ? rest.length : rest.filter((p) => p.platform === f).length;
-              if (!count) return null;
-              const on = f === active;
-              return (
+        <div className="mt-20">
+          <h3 className="mb-2 font-mono text-xs tracking-wider text-subtle uppercase">{sections.work.moreTitle}</h3>
+          <ul data-reveal="" className="grid gap-x-12 lg:grid-cols-2">
+            {rest.map((p) => (
+              <li key={p.title} className="flex items-start gap-4 border-b border-line py-5">
                 <button
-                  key={f}
                   type="button"
-                  aria-pressed={on}
-                  onClick={() => pick(f)}
-                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-1.5 font-mono text-xs transition-colors md:min-h-0 ${
-                    on
-                      ? "border-accent/60 bg-accent/10 text-accent"
-                      : "border-line text-muted hover:border-line-strong hover:text-fg"
-                  }`}
+                  onClick={(e) => open(openShot, e.currentTarget, p)}
+                  onPointerEnter={() => void imageReady(p.images[0], 0)}
+                  aria-label={`${p.title}: see the workflow full size`}
+                  className="group min-w-0 flex-1 cursor-zoom-in text-left"
                 >
-                  {f} <span className="text-subtle">{count}</span>
+                  <span className="block font-medium text-balance transition-colors group-hover:text-accent">
+                    {p.title}
+                  </span>
+                  <span className="mt-1 block text-sm text-pretty text-muted">{p.result}</span>
                 </button>
-              );
-            })}
-          </div>
-
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((p, n) => (
-              <li
-                key={p.title}
-                data-reveal=""
-                hidden={!expanded && n >= FIRST}
-                style={{ "--card-name": cardName(p.title) } as CSSProperties}
-                className="work-card lift group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong"
-              >
-                {/* A workflow in two parts shows both, side by side. */}
-                <div className="flex aspect-[16/9] gap-px overflow-hidden border-b border-line bg-line">
-                  {p.images.map((src) => (
-                    <Shot key={src} p={p} src={src} openShot={openShot} />
-                  ))}
+                <div className="flex shrink-0 flex-col items-end gap-2 pt-0.5 text-xs">
+                  <span className="font-mono text-subtle">{p.platform}</span>
+                  {p.caseStudy && (
+                    <a
+                      href={`/work/${p.caseStudy}`}
+                      className="font-medium text-accent underline-offset-4 hover:underline"
+                    >
+                      {sections.caseStudy.shortLink}
+                    </a>
+                  )}
                 </div>
-                <Details p={p} />
               </li>
             ))}
           </ul>
-
-          {visible.length > FIRST && (
-            <div className="mt-8 flex justify-center">
-              <button
-                type="button"
-                aria-expanded={expanded}
-                onClick={toggleAll}
-                className="press inline-flex min-h-11 items-center rounded-lg border border-line-strong px-5 text-sm font-medium hover:border-fg/40 hover:bg-surface"
-              >
-                {expanded
-                  ? sections.work.showFewer
-                  : `${sections.work.showAll[0]} ${visible.length} ${sections.work.showAll[1]}`}
-              </button>
-            </div>
-          )}
         </div>
 
         {viewer}
@@ -150,31 +85,32 @@ export function Work() {
   );
 }
 
-/** A screenshot that opens at full size. */
-function Shot({ p, src, openShot }: { p: Project; src: string; openShot: OpenShot }) {
-  const i = p.images.indexOf(src);
-  const part = p.images.length > 1 ? `, part ${i + 1}` : "";
-  const alt = `${p.title} workflow in ${p.platform}${part}`;
+/** The cover, zoomed in on the part named by `focus`. Opens the full screenshot. */
+function Cover({ p, openShot }: { p: Project; openShot: OpenShot }) {
+  const f = p.focus ?? { x: 50, y: 0, zoom: 1 };
+  const zoom: CSSProperties = { transform: `scale(${f.zoom})`, transformOrigin: `${f.x}% ${f.y}%` };
   return (
     <button
       type="button"
-      onClick={(e) => openShot(e.currentTarget, { src, title: p.title + part, alt })}
+      onClick={(e) => open(openShot, e.currentTarget, p)}
       // A head start, so the picture is usually there by the click.
-      onPointerEnter={() => void imageReady(src, 0)}
-      aria-label={`See the ${alt} at full size`}
-      className="group/shot relative flex-1 cursor-zoom-in overflow-hidden bg-bg focus-visible:-outline-offset-2"
+      onPointerEnter={() => void imageReady(p.images[0], 0)}
+      aria-label={`See the ${p.title} workflow full size`}
+      className="group relative aspect-[16/9] cursor-zoom-in overflow-hidden border-b border-line bg-bg focus-visible:-outline-offset-2"
     >
-      <Image
-        src={src}
-        alt=""
-        fill
-        draggable={false}
-        sizes="(min-width: 1152px) 384px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-      />
+      <span className="absolute inset-0" style={zoom}>
+        <Image
+          src={p.images[0]}
+          alt=""
+          fill
+          draggable={false}
+          sizes="(min-width: 1152px) 1100px, (min-width: 768px) 100vw, 200vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </span>
       <span
         aria-hidden="true"
-        className="absolute right-2.5 bottom-2.5 grid size-7 place-items-center rounded-md border border-line-strong bg-surface text-muted transition-colors group-hover/shot:text-accent"
+        className="absolute right-3 bottom-3 grid size-8 place-items-center rounded-md border border-line-strong bg-surface text-muted transition-colors group-hover:text-accent"
       >
         <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
           <path
@@ -190,40 +126,37 @@ function Shot({ p, src, openShot }: { p: Project; src: string; openShot: OpenSho
   );
 }
 
-/** What a workflow does and gives the business. */
-function Details({ p }: { p: Project }) {
+/** What a featured workflow does and gives the business, with one way in. */
+function Details({ p, openShot }: { p: Project; openShot: OpenShot }) {
   return (
-    <div className="flex min-w-0 flex-1 flex-col p-6">
-      <div className="flex items-center justify-between font-mono text-xs">
-        <span className="text-accent">{p.category}</span>
-        <span className="text-subtle">{p.platform}</span>
-      </div>
-      <h3 className="mt-5 text-lg font-medium text-balance">{p.title}</h3>
-      <p className="mt-2 text-sm text-pretty text-muted">{p.summary}</p>
-      <p className="mt-3 text-sm text-pretty">
+    <div className="flex min-w-0 flex-1 flex-col p-7 sm:p-8">
+      <p className="font-mono text-xs text-subtle">{p.platform}</p>
+      <h3 className="mt-3 text-xl font-medium text-balance">{p.title}</h3>
+      <p className="mt-3 text-pretty text-muted">{p.summary}</p>
+      <p className="mt-4 text-pretty">
         <span className="font-medium text-accent">{sections.work.resultLabel}</span> {p.result}
       </p>
       {p.estimate && (
-        <p className="mt-4 rounded-lg bg-accent-soft px-3 py-2 font-mono text-xs text-muted">
+        <p className="mt-3 text-sm text-pretty">
           <span className="font-medium text-accent">{p.estimate.saved} saved</span>{" "}
           <span className="text-subtle">(est. from {p.estimate.basis})</span>
         </p>
       )}
-      <div className="mt-auto flex flex-wrap gap-1.5 pt-6">
-        {p.tools.map((t) => (
-          <Tag key={t}>{t}</Tag>
-        ))}
+      <div className="mt-auto pt-7">
+        {p.caseStudy ? (
+          <ButtonLink href={`/work/${p.caseStudy}`} variant="ghost">
+            {sections.caseStudy.link}
+          </ButtonLink>
+        ) : (
+          <button
+            type="button"
+            onClick={(e) => open(openShot, e.currentTarget, p)}
+            className="press inline-flex min-h-11 items-center justify-center rounded-lg border border-line-strong px-5 py-2.5 text-sm font-medium hover:border-fg/40 hover:bg-surface"
+          >
+            {sections.work.workflowLink}
+          </button>
+        )}
       </div>
-      {(p.liveUrl || p.caseStudy) && (
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          {p.liveUrl && <DemoLink href={p.liveUrl}>{sections.work.demoLink}</DemoLink>}
-          {p.caseStudy && (
-            <ButtonLink href={`/work/${p.caseStudy}`} variant="ghost">
-              {sections.caseStudy.link}
-            </ButtonLink>
-          )}
-        </div>
-      )}
     </div>
   );
 }

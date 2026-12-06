@@ -1,11 +1,10 @@
 import { experience, sections } from "@/data/content";
-import { Certificates } from "./Certificates";
 import { Section, SectionHeader, Tag } from "./ui";
 
 export function Experience() {
   return (
     <Section id="experience" className="border-t border-line">
-      <SectionHeader index="04" flow="line" {...sections.experience} />
+      <SectionHeader index="03" flow="line" {...sections.experience} />
 
       <ol className="space-y-6">
         {experience.map((e) => (
@@ -48,10 +47,7 @@ export function Experience() {
         ))}
       </ol>
 
-      <div className="mt-20">
-        <h3 className="mb-6 font-mono text-xs tracking-widest text-subtle uppercase">Certifications</h3>
-        <Certificates />
-      </div>
+      <p className="mt-10 text-sm text-pretty text-muted">{sections.certified}</p>
     </Section>
   );
 }

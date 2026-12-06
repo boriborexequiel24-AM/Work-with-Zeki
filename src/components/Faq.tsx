@@ -6,7 +6,7 @@ import { Section, SectionHeader } from "./ui";
 export function Faq() {
   return (
     <Section id="faq" className="border-t border-line">
-      <SectionHeader index="06" eyebrow={sections.faq.eyebrow} title={sections.faq.title} className="mb-10" />
+      <SectionHeader index="05" eyebrow={sections.faq.eyebrow} title={sections.faq.title} className="mb-10" />
       <div data-reveal="" className="max-w-3xl border-t border-line">
         {faq.map((f) => (
           <details key={f.question} className="group border-b border-line">
