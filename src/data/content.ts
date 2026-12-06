@@ -74,6 +74,9 @@ export const sections = {
     resultLabel: "Result:",
     // For a featured workflow with no case study: opens its screenshot.
     workflowLink: "See the workflow",
+    // Phones only: the list of more workflows starts short. The number goes in between.
+    showAll: ["Show all", "workflows"],
+    showFewer: "Show fewer",
     featuredLabel: "Featured workflows",
     moreTitle: "More workflows",
   },

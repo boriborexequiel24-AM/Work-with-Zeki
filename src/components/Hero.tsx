@@ -16,16 +16,19 @@ function Words({ text, from }: { text: string; from: number }) {
 
 const count = (text: string) => text.split(" ").length;
 
+// The large portrait is for wide screens only. Phones and tablets get the small row in
+// `Byline` instead, so the photo doesn't take a whole screen after the headline. The
+// tiny `sizes` below 1024px keeps phones from preloading a picture they never show.
 function Portrait() {
   return (
-    <figure className="portrait mx-auto w-full max-w-sm lg:mx-0 lg:ml-auto">
+    <figure className="portrait ml-auto hidden w-full max-w-sm lg:block">
       <Image
         src={profile.photo}
         alt={`Portrait of ${profile.name}`}
         width={880}
         height={1206}
         priority
-        sizes="(min-width: 1024px) 384px, 90vw"
+        sizes="(min-width: 1024px) 384px, 16px"
         className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
       />
       <figcaption className="mt-4 text-sm">
@@ -37,6 +40,30 @@ function Portrait() {
         </span>
       </figcaption>
     </figure>
+  );
+}
+
+/** Who this is, above the headline on phones and tablets: a small photo, name and availability. */
+function Byline() {
+  return (
+    <div className="mb-8 flex items-center gap-3 lg:hidden">
+      <Image
+        src={profile.photo}
+        alt=""
+        width={96}
+        height={96}
+        loading="eager"
+        sizes="48px"
+        className="size-12 shrink-0 rounded-full object-cover object-top"
+      />
+      <p className="min-w-0 text-sm">
+        <span className="block font-medium">{profile.name}</span>
+        <span className="flex items-center gap-2 text-muted">
+          <span className="animate-blink size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+          {profile.availability}
+        </span>
+      </p>
+    </div>
   );
 }
 
@@ -54,6 +81,7 @@ export function Hero() {
     <section id="top" className="dots">
       <Container className="grid items-center gap-14 pt-16 pb-20 sm:pt-24 lg:grid-cols-[1.4fr_1fr] lg:pb-28">
         <div>
+          <Byline />
           <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             <Words text={before} from={0} />{" "}
             <span className="text-accent">

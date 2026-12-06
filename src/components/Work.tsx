@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties, type MouseEvent } from "react";
 import { projects, sections, type Project } from "@/data/content";
 import { imageReady } from "@/lib/transition";
 import { ButtonLink, Container, SectionHeader } from "./ui";
@@ -10,6 +10,9 @@ import { useViewer } from "./WorkflowViewer";
 // A few workflows are shown large; everything else is a short list below them.
 const featured = projects.filter((p) => p.featured);
 const rest = projects.filter((p) => !p.featured);
+
+// On phones the list shows this many until "Show all". Wider screens show every row.
+const FIRST = 6;
 
 type OpenShot = ReturnType<typeof useViewer>["openShot"];
 
@@ -21,6 +24,14 @@ function open(openShot: OpenShot, from: HTMLElement, p: Project) {
 
 export function Work() {
   const { openShot, viewer } = useViewer();
+  const [expanded, setExpanded] = useState(false);
+
+  function toggle(e: MouseEvent<HTMLButtonElement>) {
+    const list = e.currentTarget.closest("[data-more]");
+    setExpanded(!expanded);
+    // The rows that were on screen are gone, so go back to where the list starts.
+    if (expanded) list?.scrollIntoView({ behavior: "instant" });
+  }
 
   return (
     <section id="work" className="scroll-mt-20 py-24 sm:py-32">
@@ -44,11 +55,14 @@ export function Work() {
           ))}
         </ul>
 
-        <div className="mt-20">
+        <div data-more="" className="mt-20 scroll-mt-24">
           <h3 className="mb-2 font-mono text-xs tracking-wider text-subtle uppercase">{sections.work.moreTitle}</h3>
           <ul data-reveal="" className="grid gap-x-12 lg:grid-cols-2">
-            {rest.map((p) => (
-              <li key={p.title} className="flex items-start gap-4 border-b border-line py-5">
+            {rest.map((p, n) => (
+              <li
+                key={p.title}
+                className={`flex items-start gap-4 border-b border-line py-5 ${!expanded && n >= FIRST ? "max-sm:hidden" : ""}`}
+              >
                 <button
                   type="button"
                   onClick={(e) => open(openShot, e.currentTarget, p)}
@@ -75,6 +89,18 @@ export function Work() {
               </li>
             ))}
           </ul>
+          {rest.length > FIRST && (
+            <div className="mt-6 flex justify-center sm:hidden">
+              <button
+                type="button"
+                aria-expanded={expanded}
+                onClick={toggle}
+                className="press inline-flex min-h-11 items-center rounded-lg border border-line-strong px-5 text-sm font-medium hover:border-fg/40 hover:bg-surface"
+              >
+                {expanded ? sections.work.showFewer : `${sections.work.showAll[0]} ${rest.length} ${sections.work.showAll[1]}`}
+              </button>
+            </div>
+          )}
         </div>
 
         {viewer}
@@ -130,7 +156,8 @@ function Details({ p, openShot }: { p: Project; openShot: OpenShot }) {
     <div className="flex min-w-0 flex-1 flex-col p-7 sm:p-8">
       <p className="font-mono text-xs text-subtle">{p.platform}</p>
       <h3 className="mt-3 text-xl font-medium text-balance">{p.title}</h3>
-      <p className="mt-3 text-pretty text-muted">{p.summary}</p>
+      {/* Phones skip the summary to keep four cards short. The result says what matters. */}
+      <p className="mt-3 hidden text-pretty text-muted sm:block">{p.summary}</p>
       <p className="mt-4 text-pretty">
         <span className="font-medium text-accent">{sections.work.resultLabel}</span> {p.result}
       </p>
