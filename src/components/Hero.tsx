@@ -28,6 +28,7 @@ function Portrait() {
         width={880}
         height={1206}
         priority
+        quality={90}
         sizes="(min-width: 1024px) 384px, 16px"
         className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
       />
@@ -53,6 +54,7 @@ function Byline() {
         width={96}
         height={96}
         loading="eager"
+        quality={90}
         sizes="48px"
         className="size-12 shrink-0 rounded-full object-cover object-top"
       />
