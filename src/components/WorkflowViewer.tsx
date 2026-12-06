@@ -32,8 +32,9 @@ export function useViewer() {
 
   function closeShot(dialog: HTMLDialogElement | null) {
     const cover = coverRef.current;
+    // Its own kind, so closing can run quicker than opening (globals.css).
     withTransition(
-      "viewer",
+      "viewer-close",
       () => {
         // Closing it first gives focus back to the cover.
         dialog?.close();

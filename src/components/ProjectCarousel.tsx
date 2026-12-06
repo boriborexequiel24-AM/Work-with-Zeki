@@ -123,7 +123,7 @@ function Screens({ shots, label }: { shots: CodeProject["shots"]; label: string 
               onClick={() => pick(i)}
               aria-pressed={i === active}
               aria-label={`${label}: ${s.caption}`}
-              className={`relative aspect-[16/10] overflow-hidden rounded-md lg:aspect-auto lg:min-h-14 ${i === 0 && shots.length % 2 ? "lg:col-span-2" : ""} border transition ${
+              className={`press relative aspect-[16/10] overflow-hidden rounded-md lg:aspect-auto lg:min-h-14 ${i === 0 && shots.length % 2 ? "lg:col-span-2" : ""} border ${
                 s.fit === "contain" ? "bg-canvas" : "bg-bg"
               } ${
                 i === active

@@ -7,7 +7,7 @@ function Words({ text, from }: { text: string; from: number }) {
   return text.split(" ").map((word, i) => (
     <span key={i}>
       {i > 0 && " "}
-      <span className="word" style={delay(60 + (from + i) * 55)}>
+      <span className="word" style={delay(60 + (from + i) * 40)}>
         {word}
       </span>
     </span>
@@ -91,10 +91,10 @@ export function Hero() {
             </span>{" "}
             <Words text={after} from={count(before) + count(accent)} />
           </h1>
-          <p style={delay(420)} className="enter mt-6 max-w-xl text-lg text-pretty text-muted">
+          <p style={delay(340)} className="enter mt-6 max-w-xl text-lg text-pretty text-muted">
             {profile.tagline} {proof}
           </p>
-          <div style={delay(540)} className="enter mt-9 flex flex-wrap gap-3">
+          <div style={delay(440)} className="enter mt-9 flex flex-wrap gap-3">
             <ButtonLink href="#ai-apps">
               {sections.hero.demoLink} <Arrow />
             </ButtonLink>
@@ -106,9 +106,9 @@ export function Hero() {
             </ButtonLink>
           </div>
 
-          <dl style={delay(640)} className="enter mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-8 sm:grid-cols-4">
+          <dl style={delay(520)} className="enter mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-8 sm:grid-cols-4">
             {figures.map((s, i) => (
-              <div key={s.label} style={delay(700 + i * 70)} className="enter flex flex-col-reverse justify-end">
+              <div key={s.label} style={delay(560 + i * 50)} className="enter flex flex-col-reverse justify-end">
                 {/* Narrow enough that every label takes two lines. */}
                 <dt className="mt-1 max-w-28 font-mono text-xs tracking-wide text-subtle uppercase">{s.label}</dt>
                 <dd className="text-2xl font-semibold tabular-nums">{s.value}</dd>

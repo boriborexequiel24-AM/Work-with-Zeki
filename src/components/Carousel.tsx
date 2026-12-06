@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { glide } from "@/lib/glide";
 
 /**
  * One item per slide, with a tab for each item above the card. Used by the AI apps.
@@ -12,6 +13,9 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Poin
  *
  * While a programmatic scroll is animating, onScroll is ignored, otherwise the
  * half-way positions would flick the active tab back.
+ *
+ * A click glides to the next slide in 300ms. The keyboard (arrow keys, Home, End, Tab into
+ * a slide) switches at once: motion on a key press only makes it feel slow.
  */
 export function Carousel<T>({
   items,
@@ -39,6 +43,7 @@ export function Carousel<T>({
   const tabsRef = useRef<HTMLDivElement>(null);
   const animatingRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelGlideRef = useRef(() => {});
   const dragRef = useRef({ active: false, moved: false, startX: 0, startLeft: 0, startIndex: 0 });
   const [index, setIndex] = useState(0);
 
@@ -52,12 +57,20 @@ export function Carousel<T>({
     setIndex(Math.round(track.scrollLeft / track.clientWidth));
   }, []);
 
+  // Stops a glide where it is and gives the snap points back.
+  const stopGlide = useCallback(() => {
+    cancelGlideRef.current();
+    cancelGlideRef.current = () => {};
+    if (trackRef.current) delete trackRef.current.dataset.gliding;
+  }, []);
+
   const goTo = useCallback(
-    (i: number) => {
+    (i: number, instant = false) => {
       const track = trackRef.current;
       if (!track) return;
       const next = Math.max(0, Math.min(items.length - 1, i));
       setIndex(next);
+      stopGlide();
 
       animatingRef.current = true;
       if (timerRef.current) clearTimeout(timerRef.current);
@@ -65,11 +78,29 @@ export function Carousel<T>({
       // when there is nothing to scroll.
       timerRef.current = setTimeout(settle, 1200);
 
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      track.scrollTo({ left: next * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+      const left = next * track.clientWidth;
+      if (instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        track.scrollTo({ left, behavior: "instant" });
+        return;
+      }
+      // Snap points off while it moves, or the browser snaps each frame back into place.
+      track.dataset.gliding = "";
+      cancelGlideRef.current = glide(
+        () => track.scrollLeft,
+        (x) => (track.scrollLeft = x),
+        left,
+        300,
+        () => {
+          delete track.dataset.gliding;
+          settle();
+        },
+      );
     },
-    [items.length, settle],
+    [items.length, settle, stopGlide],
   );
+
+  // A glide still running when the carousel goes away stops with it.
+  useEffect(() => () => cancelGlideRef.current(), []);
 
   // When the tabs don't all fit, the row scrolls to keep the active one in view.
   // Only the row moves: scrollIntoView could scroll the page too.
@@ -93,6 +124,8 @@ export function Carousel<T>({
   // pointer is captured only once it has really moved, so a plain click on a link or a
   // picture still reaches it.
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    // A finger or the mouse takes over from a glide that is still running.
+    stopGlide();
     const track = trackRef.current;
     if (!track || e.pointerType !== "mouse" || e.button !== 0) return;
     dragRef.current = { active: true, moved: false, startX: e.clientX, startLeft: track.scrollLeft, startIndex: index };
@@ -158,7 +191,7 @@ export function Carousel<T>({
             if (to === undefined) return;
             e.preventDefault();
             const next = Math.max(0, Math.min(last, to));
-            goTo(next);
+            goTo(next, true);
             (e.currentTarget.children[next] as HTMLElement).focus({ preventScroll: true });
           }}
           className="flex min-w-0 gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -175,7 +208,7 @@ export function Carousel<T>({
                 tabIndex={on ? 0 : -1}
                 aria-controls={`${id}-${i}`}
                 onClick={() => goTo(i)}
-                className={`inline-flex shrink-0 items-baseline gap-2.5 rounded-full border px-4 py-3 text-sm md:py-2 transition-colors ${
+                className={`press inline-flex shrink-0 items-baseline gap-2.5 rounded-full border px-4 py-3 text-sm md:py-2 ${
                   on
                     ? "border-accent/60 bg-accent-soft text-accent"
                     : "border-line bg-surface text-muted hover:border-line-strong hover:text-fg"
@@ -222,13 +255,13 @@ export function Carousel<T>({
           if (e.target !== e.currentTarget) return;
           if (e.key === "ArrowRight") {
             e.preventDefault();
-            goTo(index + 1);
+            goTo(index + 1, true);
           } else if (e.key === "ArrowLeft") {
             e.preventDefault();
-            goTo(index - 1);
+            goTo(index - 1, true);
           }
         }}
-        className={`flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl border border-line bg-surface [scrollbar-width:none] data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:select-none [&::-webkit-scrollbar]:hidden ${
+        className={`flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl border border-line bg-surface [scrollbar-width:none] data-dragging:cursor-grabbing data-dragging:snap-none data-gliding:snap-none data-dragging:select-none [&::-webkit-scrollbar]:hidden ${
           many ? "cursor-grab" : ""
         }`}
       >
@@ -239,7 +272,7 @@ export function Carousel<T>({
             role="tabpanel"
             aria-labelledby={`${id}-tab-${i}`}
             // Tabbing into the other slide's links brings that slide into view.
-            onFocus={() => i !== index && goTo(i)}
+            onFocus={() => i !== index && goTo(i, true)}
             className={`w-full shrink-0 snap-start ${slideClassName(item)}`}
           >
             {renderSlide(item, i)}

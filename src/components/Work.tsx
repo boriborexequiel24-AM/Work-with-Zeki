@@ -134,7 +134,7 @@ function Cover({ p, openShot }: { p: Project; openShot: OpenShot }) {
           fill
           draggable={false}
           sizes="(min-width: 1152px) 1100px, (min-width: 768px) 100vw, 200vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-300 ease-(--motion-ease) group-hover:scale-[1.03]"
         />
       </span>
       <span

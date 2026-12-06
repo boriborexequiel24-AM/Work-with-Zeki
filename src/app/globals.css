@@ -71,9 +71,8 @@
   --font-mono: var(--font-geist-mono);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* No smooth scroll-behavior here: it slows every jump, the keyboard's too. A mouse click on
+   a section link glides instead, timed in components/SmoothScroll.tsx. */
 
 /* Keyboard focus is always visible. In a layer, so a component can still adjust it. */
 @layer base {
@@ -261,7 +260,8 @@ html:has(dialog[open]) {
 @keyframes enter {
   from { opacity: 0; translate: 0 20px; }
 }
-.enter { animation: enter 800ms var(--motion-ease) var(--d, 0ms) backwards; }
+/* The first screen is settled by about 1.2s: words and blocks take 600ms each, a short stagger apart. */
+.enter { animation: enter 600ms var(--motion-ease) var(--d, 0ms) backwards; }
 
 @keyframes enter-down {
   from { opacity: 0; translate: 0 -100%; }
@@ -272,7 +272,7 @@ html:has(dialog[open]) {
   from { opacity: 0; translate: 0 0.5em; }
 }
 /* max-width: a word too long for the line (very large text) wraps instead of widening the page */
-.word { display: inline-block; max-width: 100%; animation: word 800ms var(--motion-ease) var(--d) backwards; }
+.word { display: inline-block; max-width: 100%; animation: word 600ms var(--motion-ease) var(--d) backwards; }
 
 @keyframes curtain {
   from { scale: 1 1; }
@@ -313,9 +313,13 @@ html:has(dialog[open]) {
   mix-blend-mode: normal;
 }
 
-/* Workflow viewer: the cover and the stage share one name */
-[data-transition="viewer"] .viewer-stage { view-transition-name: shot; }
+/* Workflow viewer: the cover and the stage share one name. It opens in 300ms and closes in
+   200ms: leaving should be quicker than arriving. */
+:is([data-transition="viewer"], [data-transition="viewer-close"]) .viewer-stage { view-transition-name: shot; }
 ::view-transition-group(shot) { animation-duration: 300ms; }
+[data-transition="viewer-close"]::view-transition-group(*),
+[data-transition="viewer-close"]::view-transition-old(*),
+[data-transition="viewer-close"]::view-transition-new(*) { animation-duration: 200ms; }
 ::view-transition-image-pair(shot) { overflow: clip; }
 ::view-transition-old(shot),
 ::view-transition-new(shot) {
@@ -325,7 +329,6 @@ html:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .animate-blink { animation: none; }
   .animate-menu-in, .animate-fade-in, .draw-check { animation: none; }
   .enter, .enter-down, .word, .portrait::after { animation: none; }
