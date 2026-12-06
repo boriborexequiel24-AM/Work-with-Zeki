@@ -180,7 +180,7 @@ export function CaseStudyPage({ slug }: { slug: string }) {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <BookCall className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-on-accent press hover:opacity-90" />
                 <ButtonLink href="/#contact" variant="ghost">
-                  {sections.hiring.messageLink}
+                  {sections.contact.messageLink}
                 </ButtonLink>
               </div>
             </section>

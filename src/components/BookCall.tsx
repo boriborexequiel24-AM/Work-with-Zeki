@@ -13,7 +13,7 @@ const copy = sections.booking;
  * Renders nothing until `profile.booking` is set. Only the full link from Calendar's
  * "Website embed" can be shown inside the site. Any other link opens in a new tab.
  */
-export function BookCall({ className }: { className: string }) {
+export function BookCall({ className, compact = false }: { className: string; compact?: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -31,7 +31,9 @@ export function BookCall({ className }: { className: string }) {
           strokeLinejoin="round"
         />
       </svg>
-      {copy.label} <Arrow />
+      {copy.label}
+      {/* The nav's button is short on a phone: no arrow there. */}
+      {!compact && <Arrow />}
     </>
   );
 

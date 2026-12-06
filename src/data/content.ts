@@ -80,6 +80,7 @@ export const sections = {
   experience: { title: "Where I've done the work." },
   // One line under Experience. It has to match `certifications`, which search engines get.
   certified: "Certified in AI automation with n8n, Make and Zapier (Technical Virtual Assistants PH, 2025).",
+  // Only Hiring.tsx reads these, and it's off the page: the close is all in Contact now.
   hiring: {
     title: "Let's start with a conversation.",
     intro:
@@ -106,11 +107,15 @@ export const sections = {
     ctaBody: "Walk me through it on a short call, and I'll tell you how I'd approach it and whether I'm the right person for it.",
     more: "More case studies",
   },
+  // The page's one closing section: what I'm open to, a first call, then the form.
   contact: {
-    title: "Have a process that eats your team's time?",
-    titleAccent: "Let's automate it.",
+    title: "Tell me about the role, or the process.",
     intro:
-      "I'm open to a role on a team and to contract work. Tell me about the role, or about the process you want fixed, and I'll reply within one business day.",
+      "I'm open to a role on a team and to contract work. Book twenty minutes, or send a message and I'll reply within one business day.",
+    // The second of the two ways to get in touch, everywhere. "Book a call" is the first.
+    messageLink: "Send a message",
+    directLabel: "Or reach me directly",
+    cvLink: "CV",
     messageLabel: "What can I help with?",
     messagePlaceholder: "A role you're hiring for, or a process that takes too much of your week.",
     sent: "Thanks, your message is in. I'll get back to you within one business day.",
@@ -732,7 +737,6 @@ export const engagement = {
   facts: [
     { label: "Working", value: "Remote from the Philippines, with US and EU clients" },
     { label: "Open to", value: "Full-time, part-time, or contract" },
-    { label: "Reply", value: "Within one business day" },
   ],
 };
 
@@ -768,6 +772,5 @@ export const nav = [
   { label: "AI Apps", href: "#ai-apps" },
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Hiring", href: "#hiring" },
   { label: "Contact", href: "#contact" },
 ];

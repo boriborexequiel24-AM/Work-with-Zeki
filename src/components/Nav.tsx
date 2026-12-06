@@ -1,9 +1,13 @@
 import Image from "next/image";
-import { profile } from "@/data/content";
+import { profile, sections } from "@/data/content";
+import { BookCall } from "./BookCall";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 import { Container } from "./ui";
+
+const navButton =
+  "inline-flex min-h-11 items-center gap-2 rounded-lg bg-fg px-3.5 py-2 text-sm whitespace-nowrap md:min-h-0 font-medium text-bg press hover:bg-accent hover:text-on-accent";
 
 /** `base` goes before the section links: "/" on any page but the home page. */
 export function Nav({ base = "" }: { base?: string }) {
@@ -21,12 +25,14 @@ export function Nav({ base = "" }: { base?: string }) {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <a
-            href={`${base}#contact`}
-            className="inline-flex min-h-11 items-center rounded-lg bg-fg px-3.5 py-2 text-sm md:min-h-0 font-medium text-bg press hover:bg-accent hover:text-on-accent"
-          >
-            Hire me
-          </a>
+          {/* Opens the calendar on any page. With no booking page set, it leads to the form. */}
+          {profile.booking ? (
+            <BookCall compact className={navButton} />
+          ) : (
+            <a href={`${base}#contact`} className={navButton}>
+              {sections.contact.messageLink}
+            </a>
+          )}
           <MobileMenu base={base} />
         </div>
       </Container>

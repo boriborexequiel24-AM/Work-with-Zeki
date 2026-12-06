@@ -4,7 +4,6 @@ import { Experience } from "@/components/Experience";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { Hiring } from "@/components/Hiring";
 import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
 import { Reveal } from "@/components/Reveal";
@@ -22,7 +21,6 @@ export default function Home() {
         <AiApps />
         <Work />
         <Experience />
-        <Hiring />
         <Faq />
         <Contact />
       </main>
