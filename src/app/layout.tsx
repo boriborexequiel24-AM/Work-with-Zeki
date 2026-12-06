@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { profile, seo } from "@/data/content";
+import { barColor } from "@/lib/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,8 +31,10 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint so the page never flashes the wrong theme.
-// Uses the visitor's saved choice, otherwise their system setting.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})()`;
+// Uses the visitor's saved choice, otherwise their system setting. It also colours the
+// phone's browser bar to match, with a theme-color tag it adds itself (one rendered by React
+// would be copied on hydration once this script has changed it). ThemeToggle keeps it in step.
+const themeScript = `(function(){var t="light";try{t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}}catch(e){t="light"}document.documentElement.dataset.theme=t;var m=document.createElement("meta");m.name="theme-color";m.content=t==="dark"?"${barColor.dark}":"${barColor.light}";document.head.appendChild(m)})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

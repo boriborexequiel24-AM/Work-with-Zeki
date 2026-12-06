@@ -701,7 +701,7 @@ export const certifications = [
 export const engagement = {
   intro: {
     title: "What a first conversation looks like",
-    body: "About twenty minutes. You walk me through the role or the process you want fixed, I tell you how I'd approach it and whether I'm the right person for it. No deck, no pitch. If it's a fit we talk about scope and terms from there.",
+    body: "About twenty minutes. You walk me through the role or the process you want fixed, I tell you how I'd approach it and whether I'm the right person for it. If it's a fit we talk about scope and terms from there.",
     cta: "Start a conversation",
   },
   openTo: [

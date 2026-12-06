@@ -1,5 +1,6 @@
 "use client";
 
+import { barColor } from "@/lib/theme";
 import { withTransition } from "@/lib/transition";
 
 // Switches between light and dark and remembers the choice.
@@ -10,6 +11,9 @@ export function ThemeToggle() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     withTransition("theme", () => {
       root.dataset.theme = next;
+      // The phone's browser bar follows the page background (see the script in layout.tsx).
+      const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (bar) bar.content = barColor[next];
     });
     try {
       localStorage.setItem("theme", next);

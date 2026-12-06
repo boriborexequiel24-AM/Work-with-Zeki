@@ -82,7 +82,8 @@ export function Hero() {
       <Container className="grid items-center gap-14 pt-16 pb-20 sm:pt-24 lg:grid-cols-[1.4fr_1fr] lg:pb-28">
         <div>
           <Byline />
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+          {/* A touch smaller beside the portrait on wide screens, so the line sets in three lines, not four. */}
+          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl xl:text-[3.25rem] xl:leading-none">
             <Words text={before} from={0} />{" "}
             <span className="text-accent">
               <Words text={accent} from={count(before)} />

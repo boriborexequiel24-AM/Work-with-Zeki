@@ -16,6 +16,9 @@ const FIRST = 6;
 
 type OpenShot = ReturnType<typeof useViewer>["openShot"];
 
+/** Keeps a number on the same line as the word after it ("10 min", "20 to 40"). */
+const keep = (text: string) => text.replace(/(\d) /g, "$1 ");
+
 /** Opens a project's first screenshot in the viewer, growing out of `from`. */
 function open(openShot: OpenShot, from: HTMLElement, p: Project) {
   const part = p.images.length > 1 ? ", part 1" : "";
@@ -56,7 +59,7 @@ export function Work() {
         </ul>
 
         <div data-more="" className="mt-20 scroll-mt-24">
-          <h3 className="mb-2 font-mono text-xs tracking-wider text-subtle uppercase">{sections.work.moreTitle}</h3>
+          <h3 className="mb-3 text-xl font-semibold tracking-tight">{sections.work.moreTitle}</h3>
           <ul data-reveal="" className="grid gap-x-12 lg:grid-cols-2">
             {rest.map((p, n) => (
               <li
@@ -163,8 +166,8 @@ function Details({ p, openShot }: { p: Project; openShot: OpenShot }) {
       </p>
       {p.estimate && (
         <p className="mt-3 text-sm text-pretty">
-          <span className="font-medium text-accent">{p.estimate.saved} saved</span>{" "}
-          <span className="text-subtle">(est. from {p.estimate.basis})</span>
+          <span className="font-medium text-accent">{keep(p.estimate.saved)} saved</span>{" "}
+          <span className="text-muted">(est. from {keep(p.estimate.basis)})</span>
         </p>
       )}
       <div className="mt-auto pt-7">

@@ -3,8 +3,8 @@ import { Container } from "./ui";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line py-10">
-      <Container className="flex flex-col items-start justify-between gap-4 font-mono text-xs text-subtle sm:flex-row sm:items-center">
+    <footer className="border-t border-line pt-10 pb-10 sm:pt-14">
+      <Container className="flex flex-col items-start gap-4 font-mono text-xs text-subtle sm:flex-row sm:items-center">
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span>&copy; 2026 {profile.name}</span>
           <a
@@ -24,7 +24,6 @@ export function Footer() {
             LinkedIn
           </a>
         </p>
-        <p>Built with Next.js & Tailwind · Automated with care</p>
       </Container>
     </footer>
   );
