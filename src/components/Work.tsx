@@ -63,22 +63,39 @@ export function Work() {
           {rest.map((p, n) => (
             <li
               key={p.title}
-              className={`flex items-start gap-4 border-b border-line py-5 ${!expanded && n >= FIRST ? "max-sm:hidden" : ""}`}
+              className={`flex flex-col gap-2 border-b border-line py-5 sm:flex-row sm:items-start sm:gap-4 ${!expanded && n >= FIRST ? "max-sm:hidden" : ""}`}
             >
               <button
                 type="button"
-                onClick={(e) => open(openShot, e.currentTarget, p)}
+                // The full view grows out of the thumbnail.
+                onClick={(e) => open(openShot, e.currentTarget.querySelector<HTMLElement>("[data-thumb]") ?? e.currentTarget, p)}
                 onPointerEnter={() => void imageReady(p.images[0], 0)}
-                className="group min-w-0 flex-1 cursor-zoom-in text-left"
+                className="group flex min-w-0 flex-1 cursor-zoom-in items-start gap-4 text-left"
               >
-                <span className="block font-medium text-balance transition-colors group-hover:text-accent">
-                  {p.title}
+                <span
+                  data-thumb=""
+                  className="relative mt-0.5 aspect-[16/10] w-20 shrink-0 overflow-hidden rounded-md border border-line bg-bg transition-colors group-hover:border-line-strong sm:w-28"
+                >
+                  <Image
+                    src={p.images[0]}
+                    alt=""
+                    fill
+                    draggable={false}
+                    sizes="112px"
+                    className="object-cover transition-transform duration-300 ease-(--motion-ease) group-hover:scale-[1.03]"
+                  />
                 </span>
-                <span className="mt-1 block text-sm text-pretty text-muted">{p.result}</span>
-                {/* The name is the visible text plus this hint, so a screen reader hears the result too. */}
-                <span className="sr-only">(opens the workflow full size)</span>
+                <span className="min-w-0">
+                  <span className="block font-medium text-balance transition-colors group-hover:text-accent">
+                    {p.title}
+                  </span>
+                  <span className="mt-1 block text-sm text-pretty text-muted">{p.result}</span>
+                  {/* The name is the visible text plus this hint, so a screen reader hears the result too. */}
+                  <span className="sr-only">(opens the workflow full size)</span>
+                </span>
               </button>
-              <div className="flex shrink-0 flex-col items-end gap-2 pt-0.5 text-xs">
+              {/* Under the text on phones, lined up with it (thumbnail plus gap), so the text keeps its width. */}
+              <div className="flex shrink-0 items-center gap-4 pl-24 text-xs sm:flex-col sm:items-end sm:gap-2 sm:pt-0.5 sm:pl-0">
                 <span className="font-mono text-subtle">{p.platform}</span>
                 {p.caseStudy && (
                   <a
