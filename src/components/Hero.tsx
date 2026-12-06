@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { profile, sections, stats } from "@/data/content";
+import { codeProjects, profile, projects, sections, stats } from "@/data/content";
 import { Arrow, ButtonLink, Container, delay } from "./ui";
 
 // The headline arrives word by word. It is still plain text to a screen reader.
@@ -43,8 +43,15 @@ function Portrait() {
   );
 }
 
+// Counted from the data, so the hero always agrees with the sections below it.
+const figures = [
+  { value: String(codeProjects.filter((p) => p.liveUrl).length), label: stats.liveApps },
+  { value: String(projects.length), label: stats.workflows },
+  ...stats.results,
+];
+
 export function Hero() {
-  const { before, accent, after } = sections.hero;
+  const { before, accent, after, proof } = sections.hero;
 
   return (
     <section id="top" className="dots">
@@ -60,7 +67,9 @@ export function Hero() {
             </span>{" "}
             <Words text={after} from={count(before) + count(accent)} />
           </h1>
-          <p style={delay(420)} className="enter mt-6 max-w-xl text-lg text-pretty text-muted">{profile.tagline}</p>
+          <p style={delay(420)} className="enter mt-6 max-w-xl text-lg text-pretty text-muted">
+            {profile.tagline} {proof}
+          </p>
           <div style={delay(540)} className="enter mt-9 flex flex-wrap gap-3">
             <ButtonLink href="#ai-apps">
               {sections.hero.demoLink} <Arrow />
@@ -74,7 +83,7 @@ export function Hero() {
           </div>
 
           <dl style={delay(640)} className="enter mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-8 sm:grid-cols-4">
-            {stats.map((s, i) => (
+            {figures.map((s, i) => (
               <div key={s.label} style={delay(700 + i * 70)} className="enter flex flex-col-reverse justify-end">
                 {/* Narrow enough that every label takes two lines. */}
                 <dt className="mt-1 max-w-28 font-mono text-xs tracking-wide text-subtle uppercase">{s.label}</dt>

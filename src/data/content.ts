@@ -6,7 +6,7 @@ export const profile = {
   shortName: "Zeki Boribor",
   role: "Workflow & AI Automation Specialist",
   tagline:
-    "I'm Zeki, an AI automation specialist. I build n8n, Make and Zapier workflows, AI agents and custom apps that take the repetitive work off your team.",
+    "I'm Zeki. I build workflows, AI agents and small apps that take repetitive work off your team, with a person signing off wherever a mistake would cost you.",
   email: "workwithzeki24@gmail.com",
   // The public booking page of that account's Google Calendar (Share, then "Website embed").
   // Empty hides every "Book a call" button.
@@ -41,8 +41,11 @@ export const seo = {
 export const sections = {
   hero: {
     before: "I build automations that",
-    accent: "run the business",
-    after: "for you.",
+    accent: "check their work",
+    after: "before anything goes out.",
+    // Follows the tagline in the hero. Kept apart because the tagline is also the
+    // search engines' description of me, where "below" would make no sense.
+    proof: "The demos below are live, with test results to show they work.",
     demoLink: "Try a live demo",
     workLink: "See workflows",
     cvLink: "View my CV",
@@ -116,12 +119,17 @@ export const sections = {
   },
 };
 
-export const stats = [
-  { value: "16", label: "Automations shipped" },
-  { value: "2", label: "International clients" },
-  { value: "40+", label: "Tools integrated" },
-  { value: "3", label: "Platform certifications" },
-];
+// The hero's numbers. Every one must be backed by the site's own data: the two
+// counts are worked out in Hero.tsx, and the test results come from the AI apps'
+// facts below (the invoice and lead follow-up evals).
+export const stats = {
+  liveApps: "live apps to try",
+  workflows: "workflows built",
+  results: [
+    { value: "13 / 13", label: "test invoices read perfectly" },
+    { value: "35 / 35", label: "agent test cases right" },
+  ],
+};
 
 // Published industry research, not results from my own clients.
 // Not rendered right now: the "Why automate?" band was replaced by the AI apps
