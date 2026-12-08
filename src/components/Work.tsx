@@ -89,7 +89,18 @@ export function Work() {
                   <span className="block font-medium text-balance transition-colors group-hover:text-accent">
                     {p.title}
                   </span>
-                  <span className="mt-1 block text-sm text-pretty text-muted">{p.result}</span>
+                  <span className="mt-1 block text-sm text-pretty text-muted">
+                    <span className="font-medium text-fg">{sections.work.problemLabel}</span> {p.problem}
+                  </span>
+                  <span className="mt-1 block text-sm text-pretty text-muted">
+                    <span className="font-medium text-fg">{sections.work.resultLabel}</span> {p.result}
+                  </span>
+                  {p.estimate && (
+                    <span className="mt-1 block text-sm text-pretty">
+                      <span className="font-medium text-accent">{keep(p.estimate.saved)} saved</span>{" "}
+                      <span className="text-muted">(est. from {keep(p.estimate.basis)})</span>
+                    </span>
+                  )}
                   {/* The name is the visible text plus this hint, so a screen reader hears the result too. */}
                   <span className="sr-only">(opens the workflow full size)</span>
                 </span>
@@ -179,6 +190,9 @@ function Details({ p, openShot }: { p: Project; openShot: OpenShot }) {
       {/* Phones skip the summary to keep four cards short. The result says what matters. */}
       <p className="mt-3 hidden text-pretty text-muted sm:block">{p.summary}</p>
       <p className="mt-4 text-pretty">
+        <span className="font-medium text-accent">{sections.work.problemLabel}</span> {p.problem}
+      </p>
+      <p className="mt-3 text-pretty">
         <span className="font-medium text-accent">{sections.work.resultLabel}</span> {p.result}
       </p>
       {p.estimate && (

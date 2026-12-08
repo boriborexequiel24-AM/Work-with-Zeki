@@ -71,6 +71,7 @@ export const sections = {
     title: "Automations I've designed and built.",
     // The number of projects goes in front.
     intro: "workflows. Here's what each one does and what it gives the business. Click one to see it full size.",
+    problemLabel: "Problem:",
     resultLabel: "Result:",
     // For a featured workflow with no case study: opens its screenshot.
     workflowLink: "See the workflow",
@@ -265,6 +266,8 @@ export type CodeProject = {
   /** Short line above the title, e.g. the business area it covers. */
   tagline: string;
   summary: string;
+  /** The business problem it solves, in one sentence and without numbers. */
+  problem: string;
   /**
    * Screenshots in public/images/projects, shown as thumbnails in this order.
    * The first one is the cover. Crop out browser chrome before adding one:
@@ -283,6 +286,8 @@ export type CodeProject = {
   stack: string[];
   /** Measured during the build. Never add a figure that wasn't. */
   facts: { value: string; label: string }[];
+  /** Same rule as `Project.estimate`: only a figure Zeki has confirmed. */
+  estimate?: { saved: string; basis: string };
   liveUrl?: string;
   repoUrl?: string;
   /** Its page in caseStudies.ts. */
@@ -295,6 +300,8 @@ export const codeProjects: CodeProject[] = [
     tagline: "Accounts payable, end to end",
     summary:
       "An invoice PDF arrives by email or upload, AI reads it, 12 validation checks run, and a one-click approval in Slack posts it to Xero as a bill with the PDF attached. The dashboard, The Invoice Desk, marks up every invoice the way an accountant would with a red pen: each check leaves a plain-English note in the margin. It's public: try it with a sample invoice or your own PDF.",
+    problem:
+      "Every supplier invoice is typed into the accounting system by hand, with the maths, duplicates and purchase orders checked by eye, so mistakes and double payments slip through.",
     shots: [
       {
         src: "/images/projects/ai-invoice-processing.png",
@@ -354,6 +361,8 @@ export const codeProjects: CodeProject[] = [
     tagline: "AI lead follow-up for home services",
     summary:
       "Every new lead for Copperline, a made-up Denver plumbing company, gets a reply in seconds, day or night. An AI agent reads the request and picks one next step from a fixed menu: offer visit times, book, ask a question or escalate an emergency. Rules check every message before it goes out, the owner approves any price in Slack, and quiet leads get followed up on day 1, 3 and 7, then closed on day 10. The demo is public: play the customer and chat with it.",
+    problem:
+      "Leads that wait hours for a reply call someone else, and a busy trade owner forgets to chase the ones who go quiet.",
     shots: [
       {
         src: "/images/projects/lead-warden.png",
@@ -420,6 +429,8 @@ export const codeProjects: CodeProject[] = [
     tagline: "A full CRM for a marketing agency",
     summary:
       "The CRM of Kestrel Studio, a made-up 12-person marketing agency. It follows the work from a first conversation to a signed retainer and its renewal. AI sums up a company's history, drafts the next follow-up, and answers questions about the pipeline through read-only lookups, with links to the records. Nothing is really sent. The demo is public, with no sign-up: play Maya, the Account Director, and change anything in your own private copy.",
+    problem:
+      "An agency running deals, proposals and renewals from spreadsheets and inboxes misses next steps and gets surprised by renewals.",
     shots: [
       {
         src: "/images/projects/kestrel-teal.png",
@@ -463,6 +474,8 @@ export type Project = {
   platform: Platform;
   category: string;
   summary: string;
+  /** The business problem it solves, in one sentence and without numbers. */
+  problem: string;
   /**
    * What the business gets from it. It has to follow from what the workflow does, and
    * has no numbers: a measured or estimated figure goes in `estimate`.
@@ -499,6 +512,8 @@ export const projects: Project[] = [
     category: "CRM Automation",
     summary:
       "Monitors carrier Gmail, AI-classifies claim data with OpenAI, parses PDF attachments, syncs JobNimbus contacts, jobs and tasks, and assigns leads via round-robin with dashboard logging.",
+    problem:
+      "Carrier emails piled up in a shared inbox, and each one was read, sorted and typed into JobNimbus by hand, so leads waited and some reps got more than others.",
     result: "No missed leads, no manual CRM entry, and leads split evenly across reps.",
     tools: ["n8n", "JobNimbus", "OpenAI", "Gmail"],
     // From Zeki (2026-11-12): 20 emails/day normally, up to 40 when busy, 5-10 min each by hand.
@@ -517,6 +532,8 @@ export const projects: Project[] = [
     category: "AI Workflow",
     summary:
       "Four workflows take an invoice from Gmail or an upload to Xero: OpenAI reads the PDF, validation checks run, and a signature-checked Slack click approves it and posts the bill with its PDF attached.",
+    problem:
+      "Every supplier invoice was typed into the accounting system by hand, with the maths and duplicates checked by eye, so mistakes and double payments slipped through.",
     result: "No manual data entry, repeat uploads caught, and nothing posted without approval.",
     tools: ["n8n", "OpenAI", "Slack", "Xero"],
     liveUrl: "https://ai-invoice-processing-six.vercel.app",
@@ -529,6 +546,8 @@ export const projects: Project[] = [
     category: "AI Workflow",
     summary:
       "Five workflows chase insurance supplements to a decision: AI drafts each one from the estimate, measurements and photos, a coordinator approves it, follow-ups go out on day 10 and 20, and stalled or short-paid ones raise an escalation task.",
+    problem:
+      "Supplements were drafted by hand, then went quiet at the carrier, and nobody noticed for weeks, holding up money the contractor was owed.",
     result: "No supplement goes quiet unnoticed, no price invented by AI, and nothing sent without approval.",
     tools: ["n8n", "OpenAI", "Google Sheets", "Google Drive", "Gmail"],
     // From Zeki (2026-12-02): 15 min to draft and send a supplement by hand, 5 min per
@@ -544,6 +563,8 @@ export const projects: Project[] = [
     category: "AI Workflow",
     summary:
       "Six workflows answer every new lead: AI reads the message, picks one next step and replies by email, the owner approves prices in Slack, and quiet leads get a follow-up on day 1, 3 and 7.",
+    problem:
+      "Leads that wait hours for a reply call someone else, and a busy owner forgets to chase the ones who go quiet.",
     result: "Replies in seconds, day or night, no forgotten follow-ups, and no price sent without approval.",
     tools: ["n8n", "OpenAI", "Gmail", "Slack"],
     liveUrl: "https://leadwarden.vercel.app",
@@ -556,6 +577,8 @@ export const projects: Project[] = [
     category: "Deadline Tracking",
     summary:
       "Checks every open claim each morning: the suit deadline comes from a carrier rules table (no AI), alerts count down to the last business day before it at 90, 60 and 30 days, the 90-day alert raises an attorney referral packet task, and a daily summary goes out even when nothing is due.",
+    problem:
+      "Suit deadlines were counted by hand for every open claim, and one missed date can mean a claim that can no longer go to court.",
     result: "No suit deadline slips by: every claim checked daily, missing data flagged, and a silent morning means the tracker stopped.",
     tools: ["n8n", "Google Sheets", "Gmail"],
     // From Zeki (2026-12-02): 10 min to look up the rule, count the date and check the calendar
@@ -573,6 +596,8 @@ export const projects: Project[] = [
     category: "Voice / Calling",
     summary:
       "Ava answers calls for a dental clinic through Vapi: she books appointments in Google Calendar, answers questions only from the clinic's fact sheet, takes messages and flags emergencies to Slack. Three n8n workflows do the work behind each tool and log every call with a summary.",
+    problem:
+      "A busy front desk misses calls, and every missed call is a patient who may book somewhere else.",
     result: "Every call answered, nothing booked without a full read-back, and no made-up answers or prices.",
     tools: ["n8n", "Vapi", "OpenAI", "Google Calendar", "Google Sheets", "Slack"],
   },
@@ -585,6 +610,8 @@ export const projects: Project[] = [
     category: "Email Automation",
     summary:
       "Reads each open wedding inquiry's Gmail thread to see who owes a reply. If the couple wrote last and nobody answered, the team gets one alert. If the studio wrote last and the couple went quiet, two follow-ups go out in the same thread. Each send is claimed in a Google Sheet first, and when Gmail times out the workflow checks the thread before trying again.",
+    problem:
+      "Inquiries got lost in a busy inbox, and follow-ups to quiet couples depended on someone remembering, with the risk of sending one twice.",
     result: "No inquiry slips by unanswered, and no couple ever gets the same follow-up twice, even when Gmail can't say whether it sent.",
     tools: ["n8n", "Gmail", "Google Sheets"],
     featured: true,
@@ -597,6 +624,8 @@ export const projects: Project[] = [
     category: "Content Pipeline",
     summary:
       "Scheduled multi-model prompting, Nano Banana image generation, ElevenLabs voiceover, video generation, and approval routing with Cloudinary uploads.",
+    problem:
+      "Each content asset was made by hand across several AI tools, which capped how much the client could produce.",
     result: "Less manual effort, faster turnaround, and output that scales.",
     tools: ["n8n", "ElevenLabs", "Nano Banana", "Cloudinary"],
   },
@@ -607,6 +636,8 @@ export const projects: Project[] = [
     category: "CRM Automation",
     summary:
       "Calculates days since last carrier activity and routes claims into 14- and 21-day escalation reminders with webhook-driven sheet sync.",
+    problem:
+      "Nobody tracked how long a claim had gone quiet at the carrier, so follow-ups came late or not at all.",
     result: "No forgotten follow-ups and no manual date tracking.",
     tools: ["n8n", "JobNimbus", "Google Sheets", "Gmail"],
   },
@@ -617,6 +648,8 @@ export const projects: Project[] = [
     category: "AI Workflow",
     summary:
       "Multi-modal image generation supporting text-to-image, image-to-image, and multi-image composition via the Kie.ai API.",
+    problem:
+      "Every image request meant repeating the same steps by hand in a separate tool.",
     result: "Time saved on image creation, with three image modes in one workflow.",
     tools: ["n8n", "Kie.ai", "Webhook", "HTTP Request"],
   },
@@ -627,6 +660,8 @@ export const projects: Project[] = [
     category: "Voice / Calling",
     summary:
       "Form submissions trigger AI voice calls through Vapi; call outcomes are tracked and logged to Google Sheets.",
+    problem:
+      "New form leads waited for someone to call them back, and call outcomes were rarely written down.",
     result: "Leads called as soon as they submit, no manual dialing, and every call outcome logged.",
     tools: ["n8n", "Vapi", "Google Sheets", "Webhook"],
   },
@@ -636,6 +671,8 @@ export const projects: Project[] = [
     platform: "n8n",
     category: "AI Workflow",
     summary: "Webhook-driven Facebook Messenger agent backed by OpenRouter and Google Gemini.",
+    problem:
+      "Questions on Messenger went unanswered outside business hours.",
     result: "Faster replies on Messenger, day and night.",
     tools: ["n8n", "OpenRouter", "Google Gemini", "Facebook"],
   },
@@ -645,6 +682,8 @@ export const projects: Project[] = [
     platform: "n8n",
     category: "Email Automation",
     summary: "AI text classifier that routes Gmail messages into separate downstream workflows based on intent.",
+    problem:
+      "Every email had to be read and sorted by hand before anyone could act on it, so urgent ones sat in the pile.",
     result: "No manual inbox sorting, urgent emails flagged, and replies drafted automatically.",
     tools: ["n8n", "Gmail", "Claude"],
   },
@@ -655,6 +694,8 @@ export const projects: Project[] = [
     category: "Reporting",
     summary:
       "Completing an Asana task generates a Xero transaction-level report and attaches the CSV back to the task.",
+    problem:
+      "After each finished task, someone pulled a Xero report by hand and attached it to the task.",
     result: "No manual report building, and the report is ready when the task is done.",
     tools: ["Make", "Asana", "Xero", "Google Sheets"],
   },
@@ -664,6 +705,8 @@ export const projects: Project[] = [
     platform: "Make",
     category: "Email Automation",
     summary: "AI classifies inbound Gmail attachments and files them into the correct Google Drive folders.",
+    problem:
+      "Attachments stayed buried in Gmail or got saved to the wrong Drive folder.",
     result: "No manual filing, every file logged, and attachments that are easy to find.",
     tools: ["Make", "Gmail", "Google Drive"],
   },
@@ -674,6 +717,8 @@ export const projects: Project[] = [
     category: "CRM Automation",
     summary:
       "30-step Zapier workflow that routes leads through follow-ups, quotes, approvals, and closures based on Asana task status.",
+    problem:
+      "Leads moved through Asana, but the email at each stage was sent by hand, so some went out late or never.",
     result: "No forgotten follow-ups, and consistent emails at every stage.",
     tools: ["Zapier", "Asana", "Gmail", "Google Drive"],
   },
@@ -683,6 +728,8 @@ export const projects: Project[] = [
     platform: "Zapier",
     category: "Content Pipeline",
     summary: "Transcribes a single source video and republishes it as platform-tailored posts on Facebook and LinkedIn.",
+    problem:
+      "Turning one video into posts for each platform meant slow, repetitive writing every time.",
     result: "Time saved on every post: one video becomes content for two platforms.",
     tools: ["Zapier", "Google Drive", "AI by Zapier", "LinkedIn"],
   },
@@ -693,6 +740,8 @@ export const projects: Project[] = [
     category: "CRM Automation",
     summary:
       "Captures inbound leads and triggers instant SMS follow-up, scheduled calls, and tag-based response handling.",
+    problem:
+      "New leads waited for a reply, and many went cold before anyone called.",
     result: "No missed leads, an instant first reply, and no manual chasing.",
     tools: ["GoHighLevel", "SMS", "Calls"],
   },
