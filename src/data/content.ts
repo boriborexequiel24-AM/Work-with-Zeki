@@ -286,7 +286,7 @@ export type CodeProject = {
   stack: string[];
   /** Measured during the build. Never add a figure that wasn't. */
   facts: { value: string; label: string }[];
-  /** Same rule as `Project.estimate`: only a figure Zeki has confirmed. */
+  /** Same rule as `Project.estimate`. Shown under the summary, never as a fact. */
   estimate?: { saved: string; basis: string };
   liveUrl?: string;
   repoUrl?: string;
@@ -344,14 +344,15 @@ export const codeProjects: CodeProject[] = [
     // All four measured during the build, in the repo's own extraction eval.
     // The read time is the AI call itself: 3.4s across the eval set, 4.1s in n8n.
     // Don't take it from the live dashboard's average, which is a rolling 500
-    // events with no time window and still has pre-fix runs in it. No time-saved
-    // figure here either: the manual baseline is an industry rule of thumb.
+    // events with no time window and still has pre-fix runs in it. Time saved is
+    // an estimate, so it goes in `estimate`, never in these measured facts.
     facts: [
       { value: "13 / 13", label: "test invoices read perfectly, every field" },
       { value: "12", label: "checks, each with a plain-English note" },
       { value: "~4s", label: "for the AI to read one invoice" },
       { value: "$0.0025", label: "in AI cost per invoice" },
     ],
+    estimate: { saved: "~5 hrs/week", basis: "50 invoices/week × ~6 min each to key in and check, for a typical small business" },
     liveUrl: "https://ai-invoice-processing-six.vercel.app",
     caseStudy: "ai-invoice-processing",
     repoUrl: "https://github.com/boriborexequiel24-AM/ai-invoice-processing",
@@ -420,6 +421,7 @@ export const codeProjects: CodeProject[] = [
       { value: "~$0.003", label: "in AI cost per reply" },
       { value: "Day 1·3·7", label: "follow-ups, then closed on day 10" },
     ],
+    estimate: { saved: "~4 hrs/week", basis: "25 leads/week × ~10 min each to reply and follow up, for a typical trade business" },
     liveUrl: "https://leadwarden.vercel.app",
     caseStudy: "ai-lead-follow-up",
     repoUrl: "https://github.com/boriborexequiel24-AM/ai-lead-follow-up",
@@ -463,6 +465,7 @@ export const codeProjects: CodeProject[] = [
       { value: "5", label: "fixed read-only lookups the AI can call" },
       { value: "24 hrs", label: "until each visitor's private copy is cleared" },
     ],
+    estimate: { saved: "~2 hrs/week", basis: "15 follow-up emails and account summaries/week × ~8 min each" },
     liveUrl: "https://kestrel-studio-crm.vercel.app",
     caseStudy: "custom-crm-with-ai",
     repoUrl: "https://github.com/boriborexequiel24-AM/kestrel-studio-crm",
@@ -485,8 +488,11 @@ export type Project = {
   /** Workflow screenshots in public/images/projects. The first one is the cover. */
   images: string[];
   /**
-   * Zeki's own before/after estimate for this client. Only add one he has confirmed,
-   * built from how often the task happened and how long it took by hand.
+   * Time saved, always shown as an estimate with its basis. Built from how often the task
+   * happens and how long it takes by hand: Zeki's own client figures where he gave them
+   * (carrier email, Supplement Tracker, Suit Limitation), otherwise a typical volume
+   * drafted with Claude and approved by Zeki on 2026-12-08. A demo with no real users says
+   * "for a typical ..." in its basis. Use per-item figures when the volume isn't known.
    * e.g. { saved: "~8 hrs/week", basis: "~20 emails/day × ~5 min each" }
    */
   estimate?: { saved: string; basis: string };
@@ -536,6 +542,7 @@ export const projects: Project[] = [
       "Every supplier invoice was typed into the accounting system by hand, with the maths and duplicates checked by eye, so mistakes and double payments slipped through.",
     result: "No manual data entry, repeat uploads caught, and nothing posted without approval.",
     tools: ["n8n", "OpenAI", "Slack", "Xero"],
+    estimate: { saved: "~5 hrs/week", basis: "50 invoices/week × ~6 min each to key in and check, for a typical small business" },
     liveUrl: "https://ai-invoice-processing-six.vercel.app",
     caseStudy: "ai-invoice-processing",
   },
@@ -567,6 +574,7 @@ export const projects: Project[] = [
       "Leads that wait hours for a reply call someone else, and a busy owner forgets to chase the ones who go quiet.",
     result: "Replies in seconds, day or night, no forgotten follow-ups, and no price sent without approval.",
     tools: ["n8n", "OpenAI", "Gmail", "Slack"],
+    estimate: { saved: "~4 hrs/week", basis: "25 leads/week × ~10 min each to reply and follow up, for a typical trade business" },
     liveUrl: "https://leadwarden.vercel.app",
     caseStudy: "ai-lead-follow-up",
   },
@@ -600,9 +608,10 @@ export const projects: Project[] = [
       "A busy front desk misses calls, and every missed call is a patient who may book somewhere else.",
     result: "Every call answered, nothing booked without a full read-back, and no made-up answers or prices.",
     tools: ["n8n", "Vapi", "OpenAI", "Google Calendar", "Google Sheets", "Slack"],
+    estimate: { saved: "~5 hrs/week", basis: "15 calls/day × ~4 min each, 5 days a week, for a typical clinic" },
   },
   // Built and tested 2026-12-02 for a made-up wedding photography studio, sample data only.
-  // No estimate: the Time Saved minutes in the workflows weren't confirmed as real figures.
+  // Its estimate is a typical volume (see `Project.estimate`), not the workflows' Time Saved nodes.
   {
     title: "Wedding Inquiry Follow-Up",
     images: ["/images/projects/wedding-inquiry-follow-up-n8n.png"],
@@ -614,6 +623,7 @@ export const projects: Project[] = [
       "Inquiries got lost in a busy inbox, and follow-ups to quiet couples depended on someone remembering, with the risk of sending one twice.",
     result: "No inquiry slips by unanswered, and no couple ever gets the same follow-up twice, even when Gmail can't say whether it sent.",
     tools: ["n8n", "Gmail", "Google Sheets"],
+    estimate: { saved: "~2 hrs/week", basis: "checking ~15 open inquiry threads a day × ~1.5 min, 5 days a week, for a typical studio" },
     featured: true,
     focus: { x: 38, y: 0, zoom: 2 },
   },
@@ -628,6 +638,7 @@ export const projects: Project[] = [
       "Each content asset was made by hand across several AI tools, which capped how much the client could produce.",
     result: "Less manual effort, faster turnaround, and output that scales.",
     tools: ["n8n", "ElevenLabs", "Nano Banana", "Cloudinary"],
+    estimate: { saved: "~45 min/asset", basis: "writing the script, making the image and voiceover, and uploading each one by hand" },
   },
   {
     title: "Carrier Follow-Up Sequence",
@@ -640,6 +651,7 @@ export const projects: Project[] = [
       "Nobody tracked how long a claim had gone quiet at the carrier, so follow-ups came late or not at all.",
     result: "No forgotten follow-ups and no manual date tracking.",
     tools: ["n8n", "JobNimbus", "Google Sheets", "Gmail"],
+    estimate: { saved: "~5 min/claim checked", basis: "looking up the last carrier contact and counting the days by hand" },
   },
   {
     title: "AI Image Generation with Nano Banana Pro",
@@ -652,6 +664,7 @@ export const projects: Project[] = [
       "Every image request meant repeating the same steps by hand in a separate tool.",
     result: "Time saved on image creation, with three image modes in one workflow.",
     tools: ["n8n", "Kie.ai", "Webhook", "HTTP Request"],
+    estimate: { saved: "~10 min/image", basis: "writing the prompt, running it in a separate tool and saving the result by hand" },
   },
   {
     title: "Outbound Lead Qualifier with Vapi",
@@ -664,6 +677,7 @@ export const projects: Project[] = [
       "New form leads waited for someone to call them back, and call outcomes were rarely written down.",
     result: "Leads called as soon as they submit, no manual dialing, and every call outcome logged.",
     tools: ["n8n", "Vapi", "Google Sheets", "Webhook"],
+    estimate: { saved: "~5 min/lead", basis: "dialling each lead and logging the outcome by hand" },
   },
   {
     title: "Facebook AI Agent",
@@ -675,6 +689,7 @@ export const projects: Project[] = [
       "Questions on Messenger went unanswered outside business hours.",
     result: "Faster replies on Messenger, day and night.",
     tools: ["n8n", "OpenRouter", "Google Gemini", "Facebook"],
+    estimate: { saved: "~3 min/message", basis: "reading and answering each Messenger question by hand" },
   },
   {
     title: "Inbox Intelligence Router",
@@ -686,6 +701,7 @@ export const projects: Project[] = [
       "Every email had to be read and sorted by hand before anyone could act on it, so urgent ones sat in the pile.",
     result: "No manual inbox sorting, urgent emails flagged, and replies drafted automatically.",
     tools: ["n8n", "Gmail", "Claude"],
+    estimate: { saved: "~1 min/email", basis: "reading and sorting each email by hand before acting on it" },
   },
   {
     title: "Task Completion Accounting Workflow",
@@ -698,6 +714,7 @@ export const projects: Project[] = [
       "After each finished task, someone pulled a Xero report by hand and attached it to the task.",
     result: "No manual report building, and the report is ready when the task is done.",
     tools: ["Make", "Asana", "Xero", "Google Sheets"],
+    estimate: { saved: "~15 min/report", basis: "pulling the Xero report, exporting the CSV and attaching it to the task by hand" },
   },
   {
     title: "Auto-Sort Gmail Attachments",
@@ -709,6 +726,7 @@ export const projects: Project[] = [
       "Attachments stayed buried in Gmail or got saved to the wrong Drive folder.",
     result: "No manual filing, every file logged, and attachments that are easy to find.",
     tools: ["Make", "Gmail", "Google Drive"],
+    estimate: { saved: "~2 min/attachment", basis: "downloading each file and saving it to the right Drive folder by hand" },
   },
   {
     title: "Asana CRM Lead Engagement Automation",
@@ -721,6 +739,7 @@ export const projects: Project[] = [
       "Leads moved through Asana, but the email at each stage was sent by hand, so some went out late or never.",
     result: "No forgotten follow-ups, and consistent emails at every stage.",
     tools: ["Zapier", "Asana", "Gmail", "Google Drive"],
+    estimate: { saved: "~5 min/email", basis: "writing and sending each stage's email by hand" },
   },
   {
     title: "AI Content Repurposing",
@@ -732,6 +751,7 @@ export const projects: Project[] = [
       "Turning one video into posts for each platform meant slow, repetitive writing every time.",
     result: "Time saved on every post: one video becomes content for two platforms.",
     tools: ["Zapier", "Google Drive", "AI by Zapier", "LinkedIn"],
+    estimate: { saved: "~30 min/video", basis: "transcribing the video and writing a post for each platform by hand" },
   },
   {
     title: "Lead Capture with Instant Follow-Up",
@@ -744,6 +764,7 @@ export const projects: Project[] = [
       "New leads waited for a reply, and many went cold before anyone called.",
     result: "No missed leads, an instant first reply, and no manual chasing.",
     tools: ["GoHighLevel", "SMS", "Calls"],
+    estimate: { saved: "~5 min/lead", basis: "texting each new lead and setting up the call by hand" },
   },
 ];
 
