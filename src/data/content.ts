@@ -584,7 +584,7 @@ export const projects: Project[] = [
     featured: true,
     focus: { x: 14, y: 60, zoom: 2 },
   },
-  // The n8n side of two projects in `codeProjects`. Each cover is that project's own
+  // The n8n side of three projects in `codeProjects`. Each cover is that project's own
   // n8n screenshots, stacked on one canvas at the same zoom.
   {
     title: "AI Invoice Processing",
@@ -632,6 +632,21 @@ export const projects: Project[] = [
     estimate: { saved: "~4 hrs/week", basis: "25 leads/week × ~10 min each to reply and follow up, for a typical trade business" },
     liveUrl: "https://leadwarden.vercel.app",
     caseStudy: "ai-lead-follow-up",
+  },
+  {
+    title: "Shelf Analyst: AI Analyst for Shopify",
+    images: ["/images/projects/shelf-analyst-n8n.png"],
+    platform: "n8n",
+    category: "AI Workflow",
+    summary:
+      "Eight workflows run a Shopify store's reporting: an hourly Shopify sync, a daily pulse and a Monday report written by OpenAI and checked number by number, Slack alerts for stock and unusual sales with Snooze and Mark handled buttons, answers to questions in Slack, and a health check that holds reports while data is late.",
+    problem:
+      "A store owner pieces together how yesterday went from Shopify's reports, and finds out a bestseller ran out or a promotion ate the margin only after it has cost them.",
+    result: "The day's numbers arrive on their own, stock and sales problems are flagged the next morning, and no report goes out with a wrong or stale number.",
+    tools: ["n8n", "OpenAI", "Shopify", "Slack", "Gmail"],
+    estimate: { saved: "~3 hrs/week", basis: "~20 min a day checking yesterday's sales and stock, plus ~1 hr writing up the week, for a typical small Shopify store" },
+    liveUrl: "https://shelf-analyst.vercel.app",
+    caseStudy: "shopify-ai-analyst",
   },
   {
     title: "Suit Limitation Tracker",
