@@ -325,4 +325,82 @@ export const caseStudies: CaseStudy[] = [
     stack: ["n8n", "JobNimbus", "OpenAI", "Gmail", "Google Sheets"],
     published: "2026-11-25",
   },
+  {
+    slug: "shopify-ai-analyst",
+    kind: "Demo project",
+    title: "An AI analyst for Shopify stores, built on n8n",
+    metaTitle: "Shelf Analyst: an AI Analyst for Shopify Stores in n8n",
+    description:
+      "Daily and weekly sales emails, Slack stock alerts and questions answered in a thread, and a dashboard. Built in n8n with OpenAI and Supabase. Live demo.",
+    intro:
+      "Shelf Analyst tells a Shopify store owner how the business is doing without anyone opening a report. A short email every morning, a written report every Monday, Slack alerts when a product runs low or sells far off its usual, and answers to questions in Slack. The AI writes the words, but it never does the maths.",
+    facts: [
+      { value: "0¢", label: "off Shopify's own totals on a test store" },
+      { value: "209", label: "tests, checked against known answers" },
+      { value: "~$0.015", label: "in AI cost per weekly report" },
+      { value: "8", label: "n8n workflows, watched by a health check" },
+    ],
+    cover: {
+      src: `${img}shelf-analyst.png`,
+      alt: "The Shelf Analyst dashboard: six key figures against the previous 30 days and daily net sales",
+      caption: "The dashboard: the last 30 days against the 30 before, with the Black Friday spike.",
+      width: 2560,
+      height: 1600,
+    },
+    sections: [
+      {
+        title: "The problem",
+        body: [
+          "A store owner usually finds out how yesterday went by opening Shopify's reports and comparing numbers in their head. The things that matter most are the easiest to miss: a bestseller about to run out, a product that stopped selling after a price change, a promotion that brought orders but ate the margin.",
+          "An AI can explain all of that in plain words, but it can't be trusted to calculate it. So I built the demo around Halden Skin, a made-up skincare brand with a year of generated sales and real stories planted in it, to show both: clear write-ups, and numbers that are always right.",
+        ],
+      },
+      {
+        title: "What the owner gets",
+        list: [
+          "A daily pulse at 7:00 store time: yesterday against the same day last week and the 28-day average, top products, unusual sellers and low stock, with a short summary. It flags promotion days, so a big discount day isn't read as normal growth.",
+          "A weekly report every Monday: what happened, why it likely happened and what to do this week, with the exact figures and two charts. The suggested actions are picked by code from what the data supports.",
+          "Slack alerts for out of stock, low stock and sales far off a product's usual for that weekday. Each one is posted once, with Snooze 7 days and Mark handled buttons.",
+          "Answers in Slack: ask in a DM or mention the bot, and it replies in the thread using eight fixed metric tools, remembering the thread.",
+          "A dashboard with the same numbers as charts: sales against the period before, every product with its trend and stock, customers and discount codes, and every report that went out.",
+        ],
+        image: {
+          src: `${img}shelf-analyst-weekly.png`,
+          alt: "A weekly report email: headline, what happened and why it likely happened",
+          caption: "The Monday report. Every number in it was checked against the data before it was sent.",
+          width: 1315,
+          height: 822,
+        },
+      },
+      {
+        title: "Code computes, AI explains",
+        ordered: true,
+        list: [
+          "Every hour, new and changed orders, refunds, products and stock come in from Shopify through bulk exports into Supabase.",
+          "SQL functions work out every number: net sales, margin, returning customers, days of stock left, what changed and by how much.",
+          "Code turns those numbers into short facts. The facts are the only thing the AI sees.",
+          "OpenAI writes the summary in a fixed shape. Then code checks that every number it wrote is one it was given.",
+          "If a number doesn't match, or OpenAI fails, the email goes out with a summary written by code instead. A report never goes out with old data: it waits, and Slack says what is waiting.",
+        ],
+      },
+      {
+        title: "How I tested it",
+        body: [
+          "The demo data comes from a generator with a fixed seed that also writes down the right answers: totals per day, per product and per period. 209 tests load a full year of it into a local database and check every metric, every chart point on the dashboard and every Slack tool against those answers.",
+          "To prove the Shopify side, I set up a test store with real orders, discount codes, returning customers and a refund. After a sync, orders, gross sales, discounts, returns and net sales matched Shopify's own reports exactly.",
+          "Each AI prompt has its own check that runs real OpenAI calls on the days and weeks where the story is hardest to read, like Black Friday or the week a bestseller sold out, and shows whether every number passed.",
+        ],
+      },
+      {
+        title: "Try it",
+        body: [
+          "The dashboard is public. It runs on the Halden Skin demo data, and a new day of sales is added every night, so there is always a yesterday to look at. Try the Black Friday weekend, or the gentle cleanser's page in July, when it sold out.",
+        ],
+      },
+    ],
+    stack: ["n8n", "OpenAI", "Supabase", "Shopify", "Slack", "Gmail", "Next.js"],
+    liveUrl: "https://shelf-analyst.vercel.app",
+    repoUrl: "https://github.com/boriborexequiel24-AM/shelf-analyst",
+    published: "2026-12-09",
+  },
 ];

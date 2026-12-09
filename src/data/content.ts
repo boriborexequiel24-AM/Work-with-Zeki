@@ -470,6 +470,61 @@ export const codeProjects: CodeProject[] = [
     caseStudy: "custom-crm-with-ai",
     repoUrl: "https://github.com/boriborexequiel24-AM/kestrel-studio-crm",
   },
+  {
+    title: "Shelf Analyst",
+    tagline: "An AI analyst for Shopify stores",
+    summary:
+      "Every morning the owner of a Shopify store gets a short email on yesterday's sales, and every Monday a report on what happened, why it likely happened and what to do this week. Slack flags products running low or selling far off their usual, and answers questions like \"how did serums do last month?\" in a thread. Every number comes from tested SQL: the AI only writes the words, and if it writes a number that isn't in the data, a summary written by code goes out instead. The dashboard is public, running on Halden Skin, a made-up skincare brand.",
+    problem:
+      "A store owner pieces together how yesterday went from Shopify's reports, and finds out a bestseller ran out or a promotion ate the margin only after it has cost them.",
+    shots: [
+      {
+        src: "/images/projects/shelf-analyst.png",
+        caption: "The dashboard: the last 30 days against the 30 before, with the Black Friday spike",
+      },
+      {
+        src: "/images/projects/shelf-analyst-products.png",
+        caption: "Every product with its change, margin, trend and days of stock left",
+      },
+      {
+        src: "/images/projects/shelf-analyst-customers.png",
+        caption: "New and returning customers each day, and what each discount code cost",
+      },
+      {
+        src: "/images/projects/shelf-analyst-weekly.png",
+        caption: "The Monday report: what happened, why it likely happened, and what to do this week",
+      },
+      {
+        src: "/images/projects/shelf-analyst-pulse.png",
+        caption: "The daily pulse: yesterday against the same day last week, in a short email",
+      },
+      {
+        src: "/images/projects/shelf-analyst-slack-alert.png",
+        caption: "Stock alerts in Slack, posted once, after someone clicked Mark handled",
+        fit: "contain",
+      },
+      {
+        src: "/images/projects/shelf-analyst-slack-question.png",
+        caption: "Questions in Slack, answered in the thread, every number from fixed metric tools",
+        fit: "contain",
+      },
+    ],
+    stack: ["n8n", "OpenAI", "Supabase", "Shopify", "Slack", "Next.js"],
+    // From the repo's README and build notes: check-sync matched Shopify's own totals
+    // (orders, gross, discounts, returns, net) on the dev store for Nov 8 to Dec 7 2026;
+    // 209 tests in `npm test`; ~$0.015 per weekly report at gpt-5.4-mini.
+    facts: [
+      { value: "0¢", label: "off Shopify's own totals on a test store" },
+      { value: "209", label: "tests, checked against known answers" },
+      { value: "~$0.015", label: "in AI cost per weekly report" },
+      { value: "8", label: "n8n workflows, watched by a health check" },
+    ],
+    // Approved by Zeki on 2026-12-09.
+    estimate: { saved: "~3 hrs/week", basis: "~20 min a day checking yesterday's sales and stock, plus ~1 hr writing up the week, for a typical small Shopify store" },
+    liveUrl: "https://shelf-analyst.vercel.app",
+    caseStudy: "shopify-ai-analyst",
+    repoUrl: "https://github.com/boriborexequiel24-AM/shelf-analyst",
+  },
 ];
 
 export type Project = {
